@@ -5,6 +5,7 @@ import ButtonReturnComponent from '../../buttons/button-return/ButtonReturnCompo
 import FinishConfetti from '../add-subtract-game/FinishConfetti';
 import AssignedTrainScene from './AssignedTrainScene';
 import { additionAnswerTimeLimits } from '../../../data/addSubtractGameData';
+import MathMaximumSelector from '../add-subtract-game/MathMaximumSelector';
 import { assignedFeedbackMs, assignedLevels, assignedWagonExitMs, connectAssignedWagon, createAssignedProblem, createAssignedTrain, getAssignedTrainOutcome, isAssignedAnswer, loseAssignedWagon } from '../../../data/assignedGameData';
 import '../add-subtract-game/addSubtractGame.css';
 import '../combine-two-game/combineTwoGame.css';
@@ -15,9 +16,10 @@ function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
   const { t } = useContext(Context);
   const gameReady = useGameReady();
   const level = assignedLevels.find(item => item.id === initialLevel) ?? assignedLevels[0];
+  const [maximum, setMaximum] = useState(level.maximum);
   const [problem, setProblem] = useState(() => createAssignedProblem(level.maximum));
   const [wagons, setWagons] = useState(createAssignedTrain);
-  const [phase, setPhase] = useState(level.timed ? 'setup' : 'playing');
+  const [phase, setPhase] = useState('setup');
   const [selection, setSelection] = useState({ sign: null, number: null });
   const [answerState, setAnswerState] = useState('idle');
   const [feedback, setFeedback] = useState('');
@@ -46,14 +48,14 @@ function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
   }, [answerState, gameReady, phase, problem]);
 
   const nextQuestion = useCallback(() => {
-    const next = createAssignedProblem(level.maximum, problemRef.current);
+    const next = createAssignedProblem(maximum, problemRef.current);
     problemRef.current = next;
     selectionRef.current = { sign: null, number: null };
     setProblem(next);
     setSelection(selectionRef.current);
     setAnswerState('idle');
     setFeedback('');
-  }, [level.maximum]);
+  }, [maximum]);
 
   const updateTrain = useCallback(next => {
     trainRef.current = next;
@@ -149,11 +151,14 @@ function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
         {phase === 'complete' && <span className="combine-two-game__confetti" aria-hidden="true"><FinishConfetti /></span>}
       </div>
       {phase === 'setup' ? <div className="combine-two-game__setup">
-        <p>{t('assignedHardRule')}</p>
-        <fieldset>
+        <p>{t(level.timed ? 'assignedHardRule' : level.missingNumber ? 'assignedMediumInstruction' : 'assignedEasyInstruction')}</p>
+        <div className="combine-two-game__setup-options">
+          <MathMaximumSelector maximum={maximum} onChange={setMaximum} labelKey="assignedChooseMaximum" />
+          {level.timed && <fieldset>
           <legend>{t('additionChooseTimeLimit')}</legend>
           <div className="combine-two-game__time-options">{additionAnswerTimeLimits.map(({ seconds, nameKey }) => <button type="button" key={seconds} aria-label={t(nameKey)} aria-pressed={limit === seconds} onClick={() => setLimit(seconds)}>{seconds} s</button>)}</div>
-        </fieldset>
+          </fieldset>}
+        </div>
         <button type="button" className="addition-setup__start" onClick={startRound}>{t('assignedStart')}</button>
       </div> : phase === 'complete' || phase === 'lost' ? <div className="combine-two-game__complete" role="status">
         <h3>{t(phase === 'lost' ? 'assignedLost' : 'assignedComplete')}</h3>

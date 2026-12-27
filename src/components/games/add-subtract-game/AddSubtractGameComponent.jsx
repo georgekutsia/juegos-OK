@@ -26,6 +26,7 @@ import FinishConfetti from './FinishConfetti';
 import CoasterScene from '../combine-two-game/CoasterScene';
 import BalloonScene from '../subtract-two-game/BalloonScene';
 import AssignedTrainScene from '../assigned-game/AssignedTrainScene';
+import ElevatorScene from '../chained-two-game/ElevatorScene';
 import { useGameReady } from '../../../shared/gameReadyContext';
 
 const createAdditionProblem = (maximum) => {
@@ -727,6 +728,7 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
                 : illustration === 'coaster' ? <span className="math-car math-coaster-preview"><CoasterScene preview label={t('combineTwoScene')} /></span>
                   : illustration === 'balloon' ? <span className="math-car math-balloon-preview"><BalloonScene preview label={t('subtractTwoPreview')} /></span>
                     : illustration === 'train' ? <span className="math-car math-train-preview"><AssignedTrainScene preview label={t('assignedPreview')} /></span>
+                    : illustration === 'elevator' ? <span className="math-car math-elevator-preview"><ElevatorScene preview floor={10} target={18} maximum={10} side="right" phase="setup" rabbitsLeft={21} wetRabbits={0} label={t('chainedPreview')} /></span>
                   : <MathCar vehicle={vehicle} />}
               <div className="add-subtract-game__levels" aria-label={`${t(nameKey)}: ${t('addSubtractChooseLevel')}`}>
                 {mathDifficultyLevels.map(({ id: levelId, nameKey: levelNameKey }) => (

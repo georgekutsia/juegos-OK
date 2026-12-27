@@ -1,32 +1,11 @@
 /* eslint-disable react/prop-types */
-import { useContext, useState } from 'react';
+import { useContext, useId, useState } from 'react';
 import { ButtonReturnComponent, InfoComponent } from '../../../components';
 import { Context } from '../../../shared/context';
+import { getPuzzleForLevel, slidingPuzzleLevels } from '../../../data/slidingPuzzleLevels';
 import './slidingPuzzleGame.css';
 
 const BOARD_SIZE = 3;
-// Artwork offsets and scale are fractions of the board, keeping the complete
-// drawing inside its image tiles. Tile 8 is reserved for the empty space.
-const LEVELS = {
-  3: {
-    variants: [
-      { image: '/img/games/sliding-puzzle/levels/crayon-3.png', imageTiles: [1, 4, 7], shuffleMoves: 40 },
-      { image: '/img/games/sliding-puzzle/levels/chair-3.png', imageTiles: [0, 3, 4], shuffleMoves: 40 },
-      { image: '/img/games/sliding-puzzle/levels/train-3.png', imageTiles: [3, 4, 5], artwork: { scale: 0.9, x: 0.05, y: 0.32 }, shuffleMoves: 40 },
-      { image: '/img/games/sliding-puzzle/levels/caterpillar-3.png', imageTiles: [0, 1, 4], shuffleMoves: 40 },
-      { image: '/img/games/sliding-puzzle/levels/bus-3.png', imageTiles: [3, 4, 5], artwork: { scale: 1, x: 0, y: -1 / 3 }, shuffleMoves: 40 },
-      { image: '/img/games/sliding-puzzle/levels/rocket-3.png', imageTiles: [1, 4, 7], artwork: { scale: 0.78, x: 0.11, y: 0.11 }, shuffleMoves: 40 },
-    ],
-  },
-  4: { image: '/img/games/sliding-puzzle/levels/apple-tree-4.png', imageTiles: [0, 1, 3, 4], shuffleMoves: 65 },
-  5: { image: '/img/games/sliding-puzzle/levels/butterfly-flower-5.png', imageTiles: [1, 3, 4, 5, 7], artwork: { scale: 0.68, x: 0.16, y: 0.21 }, shuffleMoves: 90 },
-};
-
-const getPuzzleForLevel = (level) => {
-  const levelConfig = LEVELS[level];
-  if (!levelConfig.variants) return levelConfig;
-  return levelConfig.variants[Math.floor(Math.random() * levelConfig.variants.length)];
-};
 
 const isSolved = (board) => board.every((tile, index) => tile === (index === board.length - 1 ? null : index));
 const isImageSolved = (board, imageTiles) => {
@@ -82,6 +61,7 @@ const createGame = (level) => {
 
 function SlidingPuzzleGameComponent({ returnToScreen }) {
   const { t } = useContext(Context);
+  const referenceClipId = `sliding-reference-${useId().replace(/:/g, '')}`;
   const [level, setLevel] = useState(3);
   const [game, setGame] = useState(() => createGame(3));
   const [moves, setMoves] = useState(0);
@@ -125,11 +105,18 @@ function SlidingPuzzleGameComponent({ returnToScreen }) {
   };
 
   // Use the same framing in the tiles, reference and completed picture.
-  const renderArtwork = (className = '') => {
+  const renderArtwork = (className = '', cropToTiles = false) => {
     const { scale = 1, x = 0, y = 0 } = puzzle.artwork ?? {};
-    return <svg className={`sliding-puzzle-artwork ${className}`.trim()} viewBox="0 0 3 3" width="300" height="300" aria-hidden="true">
-      <rect width="3" height="3" fill="#fff8e4" />
-      <image href={puzzle.image} x={BOARD_SIZE * x} y={BOARD_SIZE * y} width={BOARD_SIZE * scale} height={BOARD_SIZE * scale} />
+    const columns = puzzle.imageTiles.map(tile => tile % BOARD_SIZE);
+    const rows = puzzle.imageTiles.map(tile => Math.floor(tile / BOARD_SIZE));
+    const left = cropToTiles ? Math.min(...columns) : 0;
+    const top = cropToTiles ? Math.min(...rows) : 0;
+    const width = cropToTiles ? Math.max(...columns) - left + 1 : BOARD_SIZE;
+    const height = cropToTiles ? Math.max(...rows) - top + 1 : BOARD_SIZE;
+    return <svg className={`sliding-puzzle-artwork ${className}`.trim()} viewBox={`${left} ${top} ${width} ${height}`} width={width * 100} height={height * 100} aria-hidden="true">
+      {cropToTiles ? <defs><clipPath id={referenceClipId}>{puzzle.imageTiles.map(tile => <rect key={tile} x={tile % BOARD_SIZE} y={Math.floor(tile / BOARD_SIZE)} width="1" height="1" />)}</clipPath></defs>
+        : <rect width="3" height="3" fill="#fff8e4" />}
+      <image href={puzzle.image} x={BOARD_SIZE * x} y={BOARD_SIZE * y} width={BOARD_SIZE * scale} height={BOARD_SIZE * scale} clipPath={cropToTiles ? `url(#${referenceClipId})` : undefined} />
     </svg>;
   };
 
@@ -144,7 +131,7 @@ function SlidingPuzzleGameComponent({ returnToScreen }) {
         <h2 id="sliding-puzzle-title">{t('interactiveSlidingPuzzle')}</h2>
         <p>{t('slidingPuzzleInstruction')}</p>
         <div className="sliding-puzzle-levels" aria-label={t('slidingPuzzleChooseLevel')}>
-          {Object.keys(LEVELS).map((levelNumber) => {
+          {Object.keys(slidingPuzzleLevels).map((levelNumber) => {
             const pieceCount = Number(levelNumber);
             return (
             <button
@@ -201,7 +188,7 @@ function SlidingPuzzleGameComponent({ returnToScreen }) {
           </div>
           <aside className="sliding-puzzle-reference" aria-label={t('slidingPuzzleReference')}>
             <span>{t('slidingPuzzleReference')}</span>
-            {renderArtwork()}
+            {renderArtwork('', true)}
           </aside>
         </div>
       )}

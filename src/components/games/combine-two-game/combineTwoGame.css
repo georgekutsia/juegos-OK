@@ -27,12 +27,15 @@
 .combine-two-game__complete h3 { margin: 0; color: var(--dark-violet); font-size: 1.35rem; }
 .combine-two-game__complete .addition-setup__start { margin-top: 12px; }
 .combine-two-game__setup > p { margin: 0 0 8px; }
+.combine-two-game__setup-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: end; gap: 12px 24px; max-width: 720px; margin-inline: auto; }
 .combine-two-game__setup fieldset { margin: 0; padding: 0; border: 0; }
 .combine-two-game__setup legend { float: none; margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
 .combine-two-game__time-options { display: flex; justify-content: center; gap: 8px; }
 .combine-two-game__time-options button { min-width: 64px; min-height: 44px; padding: 4px 12px; border: 2px solid var(--dark-violet); border-radius: 999px; background: white; color: var(--dark-violet); font: inherit; font-weight: 700; }
 .combine-two-game__time-options button[aria-pressed="true"] { background: #e1cef6; box-shadow: 0 0 0 2px #c5a4e5; }
 .combine-two-game__time-options button:focus-visible { outline: 3px solid var(--dark-blue); outline-offset: 3px; }
+.math-maximum-selector__options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 380px); margin-inline: auto; gap: 6px; }
+.math-maximum-selector__options button { min-width: 0; padding-inline: 4px; touch-action: manipulation; }
 .combine-two-game__setup .addition-setup__start { margin-top: 12px; }
 @container combine-two-viewport (max-width: 500px) and (min-height: 600px) {
   .combine-two-game__keypad { width: min(100%, 228px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -47,6 +50,7 @@
   .combine-two-game__level { font-size: 0.75rem; padding: 0 8px; }
   .combine-two-game__timer { font-size: 0.75rem; padding: 0 8px; }
   .combine-two-game__setup > p { margin-bottom: 4px; font-size: 0.8rem; }
+  .combine-two-game__setup-options { gap: 6px 16px; }
   .combine-two-game__setup legend { margin-bottom: 4px; font-size: 0.85rem; }
   .combine-two-game__setup .addition-setup__start { min-height: 40px; margin-top: 6px; padding: 4px 12px; font-size: 1rem; }
   .combine-two-game__instruction { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -1,0 +1,51 @@
+.screens-box.game-screen--playing:has(.chained-game) { container: chained-game-viewport / size; }
+.chained-game .combine-two-game__panel { grid-template-rows: auto minmax(75px, 1fr) auto; }
+.chained-game__progress { color: var(--dark-violet); font-size: .85rem; font-weight: 700; }
+.chained-game__scene { overflow: hidden; border-radius: 20px; }
+.chained-game__setup > p { margin: 0 0 8px; }
+.chained-game__setup fieldset { margin: 0; padding: 0; border: 0; }
+.chained-game__setup legend { float: none; margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.chained-game__time-options { flex-wrap: wrap; }
+.chained-game__time-options button { min-width: 62px; padding: 4px 8px; }
+.chained-game__setup .addition-setup__start { margin-top: 10px; }
+.chained-game__controls { display: grid; justify-items: center; gap: 5px; min-width: 0; }
+.chained-game__instruction { margin: 0; font-size: .9rem; }
+.chained-game__equation { display: flex; align-items: center; justify-content: center; gap: clamp(5px, 2cqw, 18px); color: var(--dark-violet); font-size: clamp(1.6rem, 5cqh, 2.5rem); font-weight: 800; }
+.chained-game__equation input { width: clamp(66px, 12cqw, 100px); height: 54px; min-width: 0; border: 3px solid var(--dark-violet); border-radius: 14px; background: #f6eafa; color: var(--dark-violet); font: inherit; text-align: center; }
+.chained-game__equation input:focus-visible { outline: 3px solid var(--dark-blue); outline-offset: 3px; }
+.chained-game__equation input[aria-invalid="true"] { border-color: #b83232; background: #ffe3e3; }
+.chained-game__keypad { width: min(100%, 384px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.chained-game__keypad .addition-number-pad__erase { grid-column: 6; grid-row: 1; }
+.chained-game__keypad .addition-number-pad__zero { grid-column: 5; grid-row: 2; }
+.chained-game__keypad .addition-number-pad__enter { grid-column: 6; grid-row: 2; }
+.chained-game__complete h3 { margin: 0; color: var(--dark-violet); font-size: 1.25rem; }
+.chained-game__complete .addition-setup__start { margin-top: 10px; }
+.add-subtract-game__mode .math-elevator-preview { overflow: hidden; }
+.math-elevator-preview .chained-elevator { border-radius: 8px; }
+@container chained-game-viewport (max-width: 500px) and (min-height: 480px) {
+  .chained-game__keypad { width: min(100%, 228px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chained-game__keypad .addition-number-pad__erase,
+  .chained-game__keypad .addition-number-pad__zero,
+  .chained-game__keypad .addition-number-pad__enter { grid-column: auto; grid-row: auto; }
+}
+@container chained-game-viewport (max-height: 420px) {
+  .chained-game { padding: 46px 4px 4px; }
+  .chained-game .combine-two-game__panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 8px; padding: 6px; }
+  .chained-game .combine-two-game__header { grid-column: 1 / -1; }
+  .chained-game .combine-two-game__header h2 { font-size: 1rem; }
+  .chained-game__scene { grid-column: 1; grid-row: 2; }
+  .chained-game__controls, .chained-game__setup, .chained-game__complete { grid-column: 2; grid-row: 2; align-self: center; }
+  .chained-game .combine-two-game__panel:has(.chained-game__setup) .chained-game__scene { display: none; }
+  .chained-game .combine-two-game__panel:has(.chained-game__setup) .chained-game__setup { grid-column: 1 / -1; }
+  .chained-game__instruction { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chained-game__controls { gap: 2px; }
+  .chained-game__equation { font-size: 1.35rem; }
+  .chained-game__equation input { height: 32px; width: 56px; border-radius: 8px; }
+  .chained-game__keypad { width: min(100%, 300px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .chained-game__keypad button { min-height: 30px; padding: 2px; }
+  .chained-game__setup > p { margin-bottom: 4px; font-size: .75rem; line-height: 1.1; }
+  .chained-game__setup legend { margin-bottom: 3px; font-size: .8rem; }
+  .chained-game__setup .combine-two-game__setup-options { gap: 4px; }
+  .chained-game__time-options button { min-height: 30px; min-width: 42px; font-size: .75rem; }
+  .chained-game__setup .addition-setup__start { min-height: 34px; margin-top: 4px; padding: 3px 8px; }
+}

@@ -1,0 +1,44 @@
+.chained-elevator { display: block; width: 100%; height: 100%; min-height: 0; border-radius: 20px; overflow: hidden; }
+.chained-elevator__car { transition: transform var(--chained-move-ms) ease-in-out; }
+.chained-elevator__door { transition: transform 280ms ease-out; }
+.chained-elevator__door--open-left { transform: translateX(-49px); }
+.chained-elevator__door--open-right { transform: translateX(49px); }
+.chained-elevator__rabbit--boarding { animation: chained-rabbit-board 700ms ease-out forwards; }
+.chained-elevator__rabbit--falling { animation: chained-rabbit-fall 650ms ease-in forwards; }
+.chained-elevator__plank--arriving { animation: chained-plank-enter 650ms ease-out both; }
+.chained-elevator__plank--departing { animation: chained-plank-depart var(--chained-exit-ms) ease-in forwards; }
+.chained-elevator__splash { opacity: 0; animation: chained-water-splash 520ms ease-out forwards; }
+.chained-elevator__floating { opacity: 0; animation: chained-rabbit-drift 9s linear forwards; }
+.chained-elevator__floating-bob { animation: chained-rabbit-bob 1.6s ease-in-out infinite alternate; }
+@keyframes chained-rabbit-board {
+  35% { transform: translate(0, -18px); }
+  to { transform: translate(var(--board-distance), 0); }
+}
+@keyframes chained-rabbit-fall {
+  20% { transform: translate(0, -15px); }
+  to { transform: translate(0, var(--fall-distance)); opacity: 0; }
+}
+@keyframes chained-plank-enter { from { transform: translateX(var(--plank-offset)); } to { transform: translateX(0); } }
+@keyframes chained-plank-depart { from { transform: translateX(0); } to { transform: translateX(var(--plank-offset)); } }
+@keyframes chained-water-splash {
+  from { opacity: 0; transform: translateY(8px); }
+  30% { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-18px); }
+}
+@keyframes chained-rabbit-drift {
+  from { opacity: 0; transform: translate(0, 7px); }
+  7% { opacity: 1; transform: translate(0, 0); }
+  85% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--float-distance), 0); }
+}
+@keyframes chained-rabbit-bob { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .chained-elevator__car, .chained-elevator__door { transition: none; }
+  .chained-elevator__rabbit--boarding,
+  .chained-elevator__rabbit--falling,
+  .chained-elevator__plank--arriving,
+  .chained-elevator__plank--departing { animation-duration: 1ms; animation-delay: 0ms !important; }
+  .chained-elevator__splash { animation: none; }
+  .chained-elevator__floating { animation: none; opacity: 1; }
+  .chained-elevator__floating-bob { animation: none; }
+}

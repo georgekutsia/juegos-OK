@@ -64,11 +64,11 @@
 
 .welcome-screen-name,
 .welcome-screen-description{
-  display: none;
   transition: opacity 0.2s ease-in-out;
 }
 
 .welcome-screen-description{
+  display: none;
   position: absolute;
   top: 100%;
   left: 50%;

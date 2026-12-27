@@ -28,7 +28,9 @@ export function createCombineTwoProblem(maximum, previous, hasGivenNumber = fals
 export const getCombineTwoInitialValues = problem => [0, 1].map(index =>
   index === problem.fixedIndex ? String(problem.fixedNumber) : '');
 
-export function isCombineTwoAnswer(values, target) {
-  return Array.isArray(values) && values.length === 2 && values.every(value => /^[0-9]+$/.test(value))
+export function isCombineTwoAnswer(values, target, maximum = Infinity) {
+  return Array.isArray(values) && values.length === 2
+    && values.every(value => /^[0-9]+$/.test(value) && Number(value) <= maximum)
+    && target <= maximum
     && Number(values[0]) + Number(values[1]) === target;
 }

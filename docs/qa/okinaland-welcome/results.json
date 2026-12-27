@@ -17,6 +17,10 @@
       "result": true
     },
     {
+      "name": "Category names remain visible",
+      "result": true
+    },
+    {
       "name": "No horizontal overflow 1280x800",
       "result": true
     },
@@ -79,7 +83,7 @@
       "height": 800,
       "clientHeight": 638,
       "scrollHeight": 638,
-      "lastBottom": 676,
+      "lastBottom": 702,
       "screenBottom": 780,
       "logoWidth": 280,
       "logoHeight": 160
@@ -89,7 +93,7 @@
       "height": 844,
       "clientHeight": 673,
       "scrollHeight": 673,
-      "lastBottom": 722.28125,
+      "lastBottom": 785.28125,
       "screenBottom": 822.890625,
       "logoWidth": 160,
       "logoHeight": 119.5
@@ -99,7 +103,7 @@
       "height": 390,
       "clientHeight": 325,
       "scrollHeight": 325,
-      "lastBottom": 327.109375,
+      "lastBottom": 348.109375,
       "screenBottom": 387.5,
       "logoWidth": 140,
       "logoHeight": 78
@@ -109,7 +113,7 @@
       "height": 568,
       "clientHeight": 452,
       "scrollHeight": 452,
-      "lastBottom": 479.296875,
+      "lastBottom": 515.296875,
       "screenBottom": 553.78125,
       "logoWidth": 120,
       "logoHeight": 80
@@ -119,7 +123,7 @@
       "height": 375,
       "clientHeight": 312,
       "scrollHeight": 312,
-      "lastBottom": 344.546875,
+      "lastBottom": 365.546875,
       "screenBottom": 372.5,
       "logoWidth": 140,
       "logoHeight": 75

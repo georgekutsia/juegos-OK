@@ -1,13 +1,13 @@
 import { useContext, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
-  AddSubtractGameComponent, ButtonReturnComponent, ChooseStoryComponent,
+  ReadingSection, NinjaLetters, AddSubtractGameComponent, ButtonReturnComponent, ChooseStoryComponent,
   ChooseStoryComp, ElectionGamesComponent, MemoryGameComponent,
   MissingGameComponent, MultiplyDivideGameComponent, RedLight,
   RuntocolorGameComponent, SearchRoomGame, ShadowGamesComponent,
   SizeGameComponent, SlidingPuzzleGameComponent, SoundGameComponent,
   SpecialStoryGameComponent, StoriesBookComponent, StoryGameComponent,
-  CombineTwoGameComponent, SubtractTwoGameComponent, AssignedGameComponent,
+  CombineTwoGameComponent, SubtractTwoGameComponent, AssignedGameComponent, ChainedTwoGameComponent,
 } from '../../components';
 import { gameRoutes, getMathGamePath, resolveGameRoute } from '../../data/gameRoutes';
 import storyTree from '../../data/storyTreeData';
@@ -17,6 +17,8 @@ import './gamesScreen.css';
 import GameLoadingGate from '../../components/loaders/GameLoadingGate';
 
 const components = {
+  readingSection: ReadingSection,
+  ninjaLetters: NinjaLetters,
   electionGame: ElectionGamesComponent,
   sizeGame: SizeGameComponent,
   animalSoundGame: SoundGameComponent,
@@ -37,6 +39,7 @@ const components = {
   combineTwo: CombineTwoGameComponent,
   subtractTwo: SubtractTwoGameComponent,
   assigned: AssignedGameComponent,
+  chainedTwo: ChainedTwoGameComponent,
 };
 
 function GameScreen() {

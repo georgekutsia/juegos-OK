@@ -1,3 +1,6 @@
+export { default as NinjaLetters } from './games/ninja-letters/NinjaLetters';
+export { default as ReadingSection } from './games/ninja-letters/ReadingSection';
+
 // estete archivo sirve para tener las importaciones mas limpias y simples. en lugar de tener que
 // importar 9 componentes en 9 lineas diferentes, todas se importan desde un mismo sitio y queda
 // el componente en el que se importa más limpio con una sola línea de importación
@@ -62,3 +65,4 @@ export { default as SubtractionCraneScene } from './games/add-subtract-game/Subt
 export { default as CombineTwoGameComponent } from './games/combine-two-game/CombineTwoGameComponent';
 export { default as SubtractTwoGameComponent } from './games/subtract-two-game/SubtractTwoGameComponent';
 export { default as AssignedGameComponent } from './games/assigned-game/AssignedGameComponent';
+export { default as ChainedTwoGameComponent } from './games/chained-two-game/ChainedTwoGameComponent';

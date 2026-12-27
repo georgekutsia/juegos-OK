@@ -4,6 +4,7 @@ import ButtonReturnComponent from '../../buttons/button-return/ButtonReturnCompo
 import { Context } from '../../../shared/context';
 import { combineTwoAnswerFeedbackMs, combineTwoCollapseMs, combineTwoDamageLimit, combineTwoLevels, combineTwoSteps, createCombineTwoProblem, getCombineTwoInitialValues, isCombineTwoAnswer } from '../../../data/combineTwoGameData';
 import { additionAnswerTimeLimits } from '../../../data/addSubtractGameData';
+import MathMaximumSelector from '../add-subtract-game/MathMaximumSelector';
 import CoasterScene from './CoasterScene';
 import FinishConfetti from '../add-subtract-game/FinishConfetti';
 import '../add-subtract-game/addSubtractGame.css';
@@ -22,13 +23,14 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
   const levelIndex = Math.max(0, combineTwoLevels.findIndex(level => level.id === initialLevel));
   const level = combineTwoLevels[levelIndex];
   const isTimed = Boolean(level.timed);
+  const [maximum, setMaximum] = useState(level.maximum);
   const [problem, setProblem] = useState(() => createProblem(level.maximum, undefined, level.hasGivenNumber));
   const { target } = problem;
   const [values, setValues] = useState(() => getCombineTwoInitialValues(problem));
   const [activeField, setActiveField] = useState(problem.fixedIndex === null ? 0 : 1 - problem.fixedIndex);
   const [correct, setCorrect] = useState(0);
   const [brokenSupports, setBrokenSupports] = useState(0);
-  const [phase, setPhase] = useState(isTimed ? 'setup' : 'playing');
+  const [phase, setPhase] = useState('setup');
   const [answerTimeLimit, setAnswerTimeLimit] = useState(7);
   const [timeRemaining, setTimeRemaining] = useState(7);
   const [run, setRun] = useState(0);
@@ -73,8 +75,8 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
   }, []);
 
   const nextProblem = useCallback(() => {
-    replaceProblem(createProblem(level.maximum, problemRef.current.target, level.hasGivenNumber));
-  }, [createProblem, level.hasGivenNumber, level.maximum, replaceProblem]);
+    replaceProblem(createProblem(maximum, problemRef.current.target, level.hasGivenNumber));
+  }, [createProblem, level.hasGivenNumber, maximum, replaceProblem]);
 
   const expireQuestion = useCallback(() => {
     if (processingRef.current) return;
@@ -145,7 +147,7 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
       expireQuestion();
       return;
     }
-    if (checkAnswer(candidate, target)) {
+    if (checkAnswer(candidate, target, maximum)) {
       processingRef.current = true;
       const nextCorrect = correct + 1;
       setAnswerState('correct');
@@ -175,7 +177,7 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
     if (field === problemRef.current.fixedIndex) return;
     const next = [...valuesRef.current];
     next[field] = key === 'erase' ? next[field].slice(0, -1)
-      : (next[field] + key).slice(0, String(level.maximum).length);
+      : (next[field] + key).slice(0, String(maximum).length);
     valuesRef.current = next;
     setValues(next);
     setFeedback('');
@@ -216,13 +218,16 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
         </div>
         {phase === 'setup' ? (
           <div className="combine-two-game__setup">
-            <p>{isSubtract ? t('subtractTwoHardRule') : gameText('combineTwoMissingInstruction')}</p>
-            <fieldset>
+            <p>{isSubtract && isTimed ? t('subtractTwoHardRule') : gameText(level.hasGivenNumber ? 'combineTwoMissingInstruction' : 'combineTwoInstruction')}</p>
+            <div className="combine-two-game__setup-options">
+              <MathMaximumSelector maximum={maximum} onChange={setMaximum} labelKey={isSubtract ? 'subtractionChooseMaximum' : 'additionChooseMaximum'} />
+              {isTimed && <fieldset>
               <legend>{t('additionChooseTimeLimit')}</legend>
               <div className="combine-two-game__time-options">
                 {additionAnswerTimeLimits.map(({ seconds, nameKey }) => <button key={seconds} type="button" aria-label={t(nameKey)} aria-pressed={answerTimeLimit === seconds} onClick={() => setAnswerTimeLimit(seconds)}>{seconds} s</button>)}
               </div>
-            </fieldset>
+              </fieldset>}
+            </div>
             <button type="button" className="addition-setup__start" onClick={startRound}>{gameText('combineTwoStart')}</button>
           </div>
         ) : phase === 'complete' || phase === 'lost' ? (
