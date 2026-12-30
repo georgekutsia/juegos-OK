@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import ButtonReturnComponent from '../../buttons/button-return/ButtonReturnComponent';
 import MathMaximumSelector from '../add-subtract-game/MathMaximumSelector';
-import FinishConfetti from '../add-subtract-game/FinishConfetti';
+import MathVictoryOkina from '../add-subtract-game/MathVictoryOkina';
 import { Context } from '../../../shared/context';
 import { useGameReady } from '../../../shared/gameReadyContext';
 import {
@@ -11,11 +11,12 @@ import {
   isChainedTwoAnswer, isReachableFloor,
 } from '../../../data/chainedTwoGameData';
 import ElevatorScene from './ElevatorScene';
+import { formatMathExpression } from '../../../data/mathExpressionData';
 import '../add-subtract-game/addSubtractGame.css';
 import '../combine-two-game/combineTwoGame.css';
 import './chainedTwoGame.css';
 
-function ChainedTwoGameComponent({ returnToScreen, initialLevel = 'easy' }) {
+function ChainedTwoGameComponent({ returnToScreen, initialLevel = 'easy', initialOperationSteps = 1 }) {
   const { t } = useContext(Context);
   const gameReady = useGameReady();
   const level = chainedTwoLevels.find(item => item.id === initialLevel) ?? chainedTwoLevels[0];
@@ -23,7 +24,7 @@ function ChainedTwoGameComponent({ returnToScreen, initialLevel = 'easy' }) {
   const [timeLimit, setTimeLimit] = useState(60);
   const [timeRemaining, setTimeRemaining] = useState(60);
   const [floor, setFloor] = useState(() => firstHeight(level.maximum));
-  const [problem, setProblem] = useState(() => createChainedTwoProblem(firstValue(level.maximum), firstHeight(level.maximum), level.maximum));
+  const [problem, setProblem] = useState(() => createChainedTwoProblem(firstValue(level.maximum), firstHeight(level.maximum), level.maximum, chainedTwoTrips, initialOperationSteps));
   const [side, setSide] = useState(() => Math.random() < 0.5 ? 'left' : 'right');
   const [answer, setAnswer] = useState('');
   const [phase, setPhase] = useState('setup');
@@ -112,7 +113,7 @@ function ChainedTwoGameComponent({ returnToScreen, initialLevel = 'easy' }) {
     clearTimeout(exitRef.current);
     clearTimeout(fallRef.current);
     const start = firstHeight(maximum);
-    const next = createChainedTwoProblem(firstValue(maximum), start, maximum);
+    const next = createChainedTwoProblem(firstValue(maximum), start, maximum, chainedTwoTrips, initialOperationSteps);
     problemRef.current = next;
     tripsRef.current = 0;
     wetRef.current = 0;
@@ -143,9 +144,9 @@ function ChainedTwoGameComponent({ returnToScreen, initialLevel = 'easy' }) {
       }
     };
     const nextTripsLeft = chainedTwoTrips - tripsRef.current;
-    const next = createChainedTwoProblem(value, height, maximum, nextTripsLeft);
+    const next = createChainedTwoProblem(value, height, maximum, nextTripsLeft, initialOperationSteps);
     const place = next ? height : firstHeight(maximum);
-    const question = next ?? createChainedTwoProblem(value, place, maximum, nextTripsLeft);
+    const question = next ?? createChainedTwoProblem(value, place, maximum, nextTripsLeft, initialOperationSteps);
     problemRef.current = question;
     setProblem(question);
     setSide(current => current === 'left' ? 'right' : 'left');
@@ -263,8 +264,8 @@ function ChainedTwoGameComponent({ returnToScreen, initialLevel = 'easy' }) {
         {level.timed && phase !== 'setup' && <span className="combine-two-game__timer" role="timer" aria-label={t('chainedTimeRemaining', { time: formattedTime })}>{formattedTime}</span>}
       </header>
       <div className="combine-two-game__scene chained-game__scene">
-        <ElevatorScene key={run} floor={displayedFloor} target={['setup', 'complete', 'timeup', 'timeupFalling', 'resetting'].includes(phase) ? null : problem.targetHeight} maximum={maximum} side={side} phase={phase} rabbitsLeft={visibleRabbits} wetRabbits={wetRabbits} wetGroups={wetGroups} label={sceneLabel} />
-        {phase === 'complete' && <span className="combine-two-game__confetti" aria-hidden="true"><FinishConfetti /></span>}
+        {phase === 'complete' ? <MathVictoryOkina outfit="elevator" />
+          : <ElevatorScene key={run} floor={displayedFloor} target={['setup', 'complete', 'timeup', 'timeupFalling', 'resetting'].includes(phase) ? null : problem.targetHeight} maximum={maximum} side={side} phase={phase} rabbitsLeft={visibleRabbits} wetRabbits={wetRabbits} wetGroups={wetGroups} label={sceneLabel} />}
       </div>
       {phase === 'setup' ? <div className="combine-two-game__setup chained-game__setup">
         <p>{t(level.falling ? 'chainedHardRule' : level.timed ? 'chainedMediumRule' : 'chainedEasyRule')}</p>
@@ -283,8 +284,8 @@ function ChainedTwoGameComponent({ returnToScreen, initialLevel = 'easy' }) {
         <button ref={replayRef} type="button" className="addition-setup__start" onClick={startRound}>{t('chainedPlayAgain')}</button>
       </div> : <form className="chained-game__controls" onSubmit={event => { event.preventDefault(); validate(answer, true); }} onKeyDown={handleKeyDown}>
         <p className="chained-game__instruction">{t('chainedInstruction')}</p>
-        <div className="chained-game__equation" aria-label={t('chainedEquation', { first: problem.first, sign: problem.sign === '+' ? t('assignedPlus') : t('assignedMinus'), second: problem.second })}>
-          <span aria-hidden="true">{problem.first}</span><span aria-hidden="true">{problem.sign === '+' ? '+' : '−'}</span><span aria-hidden="true">{problem.second}</span><span aria-hidden="true">=</span>
+        <div className={`chained-game__equation${initialOperationSteps > 1 ? ' chained-game__equation--extended' : ''}`} aria-label={`${formatMathExpression(problem.numbers, problem.signs)} =`}>
+          {problem.numbers.map((number, index) => <span aria-hidden="true" key={index}>{index > 0 && `${problem.signs[index - 1] === '-' ? '−' : '+'} `}{number}</span>)}<span aria-hidden="true">=</span>
           <input ref={inputRef} type="text" inputMode="none" readOnly value={answer} aria-label={t('chainedAnswer')} aria-describedby="chained-feedback" aria-invalid={feedback === 'chainedTryAgain' || feedback === 'chainedSplash'} disabled={locked} />
         </div>
         <p id="chained-feedback" className="combine-two-game__feedback" role="status">{feedback ? t(feedback) : t('chainedRemaining', { count: rabbitsLeft })}</p>
@@ -299,5 +300,5 @@ function ChainedTwoGameComponent({ returnToScreen, initialLevel = 'easy' }) {
   </section>;
 }
 
-ChainedTwoGameComponent.propTypes = { returnToScreen: PropTypes.func.isRequired, initialLevel: PropTypes.string };
+ChainedTwoGameComponent.propTypes = { returnToScreen: PropTypes.func.isRequired, initialLevel: PropTypes.string, initialOperationSteps: PropTypes.number };
 export default ChainedTwoGameComponent;

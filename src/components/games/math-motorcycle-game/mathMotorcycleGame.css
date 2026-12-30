@@ -1,0 +1,120 @@
+.screens-box.game-screen--playing:has(.motorcycle-game) { container: motorcycle-viewport / size; }
+.motorcycle-game .motorcycle-game__panel { grid-template-rows: auto minmax(100px, 1fr) auto; }
+.motorcycle-game__scene { overflow: hidden; border-radius: 20px; }
+.motorcycle-game__progress { color: var(--dark-violet); font-size: .85rem; font-weight: 700; }
+
+.motorcycle-road { position: relative; width: 100%; height: 100%; min-height: 100px; overflow: hidden; isolation: isolate; background: #81caed; --stripe-start: 40%; --post-start: 41%; }
+.motorcycle-road__landscape, .motorcycle-road__surface { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.motorcycle-road__sun { position: absolute; left: 7%; top: 8%; width: clamp(32px, 8%, 68px); aspect-ratio: 1; border-radius: 50%; background: #fff0a5; }
+.motorcycle-road__tree { position: absolute; top: 27%; width: clamp(22px, 6%, 52px); height: clamp(34px, 20%, 72px); }
+.motorcycle-road__tree--left { left: 2%; }
+.motorcycle-road__tree--right { right: 2%; }
+.motorcycle-road__tree::before { content: ''; position: absolute; left: 44%; bottom: 0; width: 12%; height: 42%; border-radius: 3px; background: #76634b; }
+.motorcycle-road__tree::after { content: ''; position: absolute; inset: 0 0 25%; background: #388b53; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.motorcycle-road__surface { transform-origin: 50% 38%; }
+.motorcycle-road__surface--fork { opacity: 0; }
+.motorcycle-road--choosing, .motorcycle-road--crashing, .motorcycle-road--lost { --stripe-start: 70%; --post-start: 11%; }
+.motorcycle-road--choosing .motorcycle-road__surface--straight, .motorcycle-road--crashing .motorcycle-road__surface--straight, .motorcycle-road--lost .motorcycle-road__surface--straight { opacity: 0; }
+.motorcycle-road--choosing .motorcycle-road__surface--fork, .motorcycle-road--crashing .motorcycle-road__surface--fork, .motorcycle-road--lost .motorcycle-road__surface--fork { opacity: 1; transform: translateY(var(--fork-shift)) scale(var(--fork-scale)); }
+.motorcycle-road--choosing .motorcycle-road__surface--fork { animation: motorcycle-fork-appear 420ms ease-out; }
+.motorcycle-road--riding .motorcycle-road__surface--fork { opacity: 1; animation: motorcycle-fork-turn-left 2000ms ease-in-out both; }
+.motorcycle-road--riding.motorcycle-road--right .motorcycle-road__surface--fork { animation-name: motorcycle-fork-turn-right; }
+.motorcycle-road--riding .motorcycle-road__surface--straight { opacity: 0; animation: motorcycle-straight-enter 2000ms ease-in-out both; }
+.motorcycle-road--crashing.motorcycle-road--left .motorcycle-road__surface--fork, .motorcycle-road--lost.motorcycle-road--left .motorcycle-road__surface--fork { animation: motorcycle-camera-crash-left 1500ms ease-in forwards; }
+.motorcycle-road--crashing.motorcycle-road--right .motorcycle-road__surface--fork, .motorcycle-road--lost.motorcycle-road--right .motorcycle-road__surface--fork { animation: motorcycle-camera-crash-right 1500ms ease-in forwards; }
+
+.motorcycle-road__motion { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.motorcycle-road__stripe { position: absolute; left: 50%; top: var(--stripe-start); width: 5px; height: 9px; border-radius: 2px; background: #ffe8a6; box-shadow: 0 0 3px #fff3c8; opacity: 0; animation: motorcycle-stripe-travel 1150ms linear infinite; animation-delay: calc(var(--motion-index) * -287.5ms); }
+.motorcycle-road__post { position: absolute; top: 40%; width: 7px; height: 20px; border: 2px solid #e8e1c3; border-radius: 3px; background: linear-gradient(#e64745 35%, #fff8df 35%); box-shadow: 0 2px 3px rgb(22 85 43 / 25%); opacity: 0; animation: motorcycle-post-travel 1500ms linear infinite; animation-delay: calc(var(--motion-index) * -500ms); }
+.motorcycle-road__post--left { left: var(--post-start); }
+.motorcycle-road__post--right { right: var(--post-start); animation-name: motorcycle-post-travel-right; }
+.motorcycle-road--lost .motorcycle-road__stripe, .motorcycle-road--lost .motorcycle-road__post { animation-play-state: paused; }
+
+.motorcycle-road__number { position: absolute; z-index: 3; top: var(--number-top); display: grid; place-items: center; min-width: clamp(48px, 8cqw, 74px); min-height: clamp(42px, 7cqh, 62px); padding: 2px 8px; border: 4px solid #fff4bf; border-radius: 16px; background: #4a398d; color: white; box-shadow: 0 4px 0 #29205e, 0 6px 12px rgb(0 0 0 / 25%); font-size: clamp(1.3rem, 5cqh, 2.4rem); font-weight: 900; line-height: 1; transform: translate(-50%, -50%) scale(var(--number-scale)); }
+.motorcycle-road__number--left { left: 32%; --sign-x: 32%; --sign-exit: -20%; --sign-pass-x: -8%; --hit-tilt: -7deg; }
+.motorcycle-road__number--right { left: 68%; --sign-x: 68%; --sign-exit: 120%; --sign-pass-x: 108%; --hit-tilt: 7deg; }
+.motorcycle-road--choosing .motorcycle-road__number { animation: motorcycle-number-appear 420ms ease-out; }
+.motorcycle-road--riding .motorcycle-road__number { animation: motorcycle-number-leave 2000ms ease-in forwards; }
+.motorcycle-road--riding.motorcycle-road--left .motorcycle-road__number--left, .motorcycle-road--riding.motorcycle-road--right .motorcycle-road__number--right { animation-name: motorcycle-number-approach; }
+.motorcycle-road--crashing .motorcycle-road__number, .motorcycle-road--lost .motorcycle-road__number { animation: motorcycle-number-leave 1500ms ease-in forwards; }
+.motorcycle-road--crashing .motorcycle-road__number--hit, .motorcycle-road--lost .motorcycle-road__number--hit { animation: motorcycle-number-collision 1500ms ease-in forwards; }
+
+.motorcycle-road__bike { position: absolute; z-index: 4; left: 50%; bottom: 3%; height: clamp(55px, 43%, 190px); max-width: 42%; aspect-ratio: 570 / 642; transform: translateX(-50%); transform-origin: center bottom; filter: drop-shadow(0 9px 5px rgb(25 37 25 / 40%)); }
+.motorcycle-road__bike img { display: block; width: 100%; height: 100%; object-fit: contain; animation: motorcycle-engine-bob 165ms ease-in-out infinite alternate; }
+.motorcycle-road__wheel { position: absolute; z-index: 1; left: 38%; bottom: 2%; width: 18%; height: 30%; border-radius: 46% 46% 37% 37%; opacity: .43; background: repeating-linear-gradient(165deg, transparent 0 6px, rgb(225 232 224 / 65%) 8px 10px, transparent 12px 22px); background-size: 100% 44px; mix-blend-mode: screen; mask-image: radial-gradient(ellipse at center, #000 48%, transparent 76%); animation: motorcycle-wheel-turn 180ms linear infinite; }
+.motorcycle-road--riding.motorcycle-road--left .motorcycle-road__bike { animation: motorcycle-ride-left 2000ms ease-in-out forwards; }
+.motorcycle-road--riding.motorcycle-road--right .motorcycle-road__bike { animation: motorcycle-ride-right 2000ms ease-in-out forwards; }
+.motorcycle-road--crashing.motorcycle-road--left .motorcycle-road__bike, .motorcycle-road--lost.motorcycle-road--left .motorcycle-road__bike { animation: motorcycle-crash-left 1500ms ease-in-out forwards; }
+.motorcycle-road--crashing.motorcycle-road--right .motorcycle-road__bike, .motorcycle-road--lost.motorcycle-road--right .motorcycle-road__bike { animation: motorcycle-crash-right 1500ms ease-in-out forwards; }
+.motorcycle-road--lost .motorcycle-road__wheel { animation-play-state: paused; }
+.motorcycle-road__impact { position: absolute; z-index: 5; top: 74%; left: 50%; color: #ffe15a; font-size: clamp(2.2rem, 7cqh, 4rem); line-height: 1; text-shadow: 0 0 10px #ed492f; opacity: 0; animation: motorcycle-impact 900ms 600ms ease-out both; }
+
+@keyframes motorcycle-fork-appear { from { opacity: 0; transform: translateY(-12%) scale(.78); } to { opacity: 1; transform: translateY(var(--fork-shift)) scale(var(--fork-scale)); } }
+@keyframes motorcycle-number-appear { from { opacity: 0; transform: translate(-50%, -70%) scale(.7); } to { opacity: 1; transform: translate(-50%, -50%) scale(var(--number-scale)); } }
+@keyframes motorcycle-fork-turn-left { 0% { opacity: 1; transform: translateY(var(--fork-shift)) scale(var(--fork-scale)); } 65% { opacity: 1; transform: translateX(8%) translateY(14%) scale(1.1); } 85%, 100% { opacity: 0; transform: translateX(16%) translateY(35%) scale(1.2); } }
+@keyframes motorcycle-fork-turn-right { 0% { opacity: 1; transform: translateY(var(--fork-shift)) scale(var(--fork-scale)); } 65% { opacity: 1; transform: translateX(-8%) translateY(14%) scale(1.1); } 85%, 100% { opacity: 0; transform: translateX(-16%) translateY(35%) scale(1.2); } }
+@keyframes motorcycle-camera-crash-left { 0% { transform: translateY(var(--fork-shift)) scale(var(--fork-scale)); } 70% { transform: translateX(8%) translateY(14%) scale(1.18); } 100% { transform: translateX(12%) translateY(27%) scale(1.45); } }
+@keyframes motorcycle-camera-crash-right { 0% { transform: translateY(var(--fork-shift)) scale(var(--fork-scale)); } 70% { transform: translateX(-8%) translateY(14%) scale(1.18); } 100% { transform: translateX(-12%) translateY(27%) scale(1.45); } }
+@keyframes motorcycle-straight-enter { 0%, 68% { opacity: 0; transform: scale(.94); } 85%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes motorcycle-stripe-travel { 0% { top: var(--stripe-start); width: 4px; height: 7px; opacity: 0; transform: translateX(-50%); } 15% { opacity: .9; } 95% { opacity: .9; } 100% { top: 110%; width: 22px; height: 46px; opacity: 0; transform: translateX(-50%); } }
+@keyframes motorcycle-post-travel { 0% { top: 40%; left: var(--post-start); opacity: 0; transform: scale(.3); } 18% { opacity: 1; } 92% { opacity: 1; } 100% { top: 112%; left: -8%; opacity: 0; transform: scale(2); } }
+@keyframes motorcycle-post-travel-right { 0% { top: 40%; right: var(--post-start); opacity: 0; transform: scale(.3); } 18% { opacity: 1; } 92% { opacity: 1; } 100% { top: 112%; right: -8%; opacity: 0; transform: scale(2); } }
+@keyframes motorcycle-engine-bob { from { transform: translateY(0); } to { transform: translateY(2px); } }
+@keyframes motorcycle-wheel-turn { to { background-position-y: 44px; } }
+@keyframes motorcycle-ride-left { 0%, 100% { left: 50%; transform: translateX(-50%) rotate(0); } 55% { left: 48%; transform: translateX(-50%) rotate(-5deg); } }
+@keyframes motorcycle-ride-right { 0%, 100% { left: 50%; transform: translateX(-50%) rotate(0); } 55% { left: 52%; transform: translateX(-50%) rotate(5deg); } }
+@keyframes motorcycle-number-approach { 0% { left: var(--sign-x); top: var(--number-top); opacity: 1; transform: translate(-50%, -50%) scale(var(--number-scale)); } 65% { left: var(--sign-x); top: 62%; opacity: 1; transform: translate(-50%, -50%) scale(1.3); } 85% { left: var(--sign-pass-x); top: 94%; opacity: 1; transform: translate(-50%, -50%) scale(1.8) rotate(var(--hit-tilt)); } 100% { left: var(--sign-pass-x); top: 120%; opacity: 0; transform: translate(-50%, -50%) scale(2) rotate(var(--hit-tilt)); } }
+@keyframes motorcycle-number-leave { 0% { left: var(--sign-x); top: var(--number-top); opacity: 1; transform: translate(-50%, -50%) scale(var(--number-scale)); } 75%, 100% { left: var(--sign-exit); top: 80%; opacity: 0; transform: translate(-50%, -50%) scale(1.5); } }
+@keyframes motorcycle-number-collision { 0% { left: var(--sign-x); top: var(--number-top); transform: translate(-50%, -50%) scale(var(--number-scale)); } 70% { left: 50%; top: 70%; transform: translate(-50%, -50%) scale(1.3); } 85% { left: 50%; top: 74%; transform: translate(-50%, -50%) scale(1.6) rotate(var(--hit-tilt)); } 100% { left: 50%; top: 74%; transform: translate(-50%, -50%) scale(1.6) rotate(0); } }
+@keyframes motorcycle-crash-left { 0% { transform: translateX(-50%) rotate(0); } 58% { transform: translateX(-50%) rotate(-7deg); } 100% { transform: translateX(-50%) rotate(-82deg) scale(.9); } }
+@keyframes motorcycle-crash-right { 0% { transform: translateX(-50%) rotate(0); } 58% { transform: translateX(-50%) rotate(7deg); } 100% { transform: translateX(-50%) rotate(82deg) scale(.9); } }
+@keyframes motorcycle-impact { 0%, 100% { opacity: 0; transform: translateX(-50%) scale(.2); } 40% { opacity: 1; transform: translateX(-50%) scale(1.5); } }
+
+.motorcycle-game__setup > p { margin: 0 0 8px; }
+.motorcycle-game__setup fieldset { margin: 0; padding: 0; border: 0; }
+.motorcycle-game__setup legend { float: none; margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.motorcycle-game__setup .addition-setup__start { margin-top: 10px; }
+.motorcycle-game__time-options { flex-wrap: wrap; }
+.motorcycle-game__time-options button { min-width: 52px; }
+.motorcycle-game__controls { display: grid; justify-items: center; gap: 5px; min-width: 0; min-height: 148px; }
+.motorcycle-game__controls--travel { align-content: center; color: var(--dark-violet); font-size: 1.1rem; font-weight: 700; text-align: center; }
+.motorcycle-game__controls--riding, .motorcycle-game__controls--crashing { align-content: center; font-size: 1.1rem; font-weight: 700; text-align: center; }
+.motorcycle-game__instruction { margin: 0; color: var(--dark-violet); font-size: .95rem; }
+.motorcycle-game__equation { color: var(--dark-violet); font-size: clamp(1.5rem, 5cqh, 2.5rem); font-weight: 900; line-height: 1.1; }
+.motorcycle-game__equation--extended { max-width: 100%; font-size: clamp(1.2rem, 4cqh, 2rem); overflow-wrap: anywhere; }
+.motorcycle-game__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(100%, 400px); }
+.motorcycle-game__choices button { min-width: 0; min-height: 55px; border: 3px solid var(--dark-violet); border-radius: 14px; background: #f2eafb; color: var(--dark-violet); font: inherit; font-size: 1.15rem; font-weight: 800; touch-action: manipulation; }
+.motorcycle-game__choices button strong { padding: 0 8px; font-size: 1.4rem; }
+.motorcycle-game__choices button:hover:not(:disabled) { background: #ddcafa; }
+.motorcycle-game__choices button:focus-visible { outline: 3px solid var(--dark-blue); outline-offset: 3px; }
+.motorcycle-game__choices button:disabled { opacity: .55; }
+.motorcycle-game__complete h3 { margin: 0; color: var(--dark-violet); font-size: 1.25rem; }
+.motorcycle-game__complete .addition-setup__start { margin-top: 10px; }
+.add-subtract-game__mode .math-motorcycle-preview { overflow: hidden; border-radius: 10px; background: linear-gradient(#98d9f9 52%, #75bd65 52%); }
+.add-subtract-game__mode .math-motorcycle-preview::before { content: ''; position: absolute; left: 32%; right: 32%; bottom: 0; height: 75%; background: #6f7683; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
+.add-subtract-game__mode .math-motorcycle-preview img { position: relative; width: 65%; height: 90%; margin-inline: auto; object-fit: contain; object-position: bottom; }
+
+@container motorcycle-viewport (max-height: 420px) {
+  .motorcycle-game { padding: 46px 4px 4px; }
+  .motorcycle-game .motorcycle-game__panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 8px; padding: 6px; }
+  .motorcycle-game .combine-two-game__header { grid-column: 1 / -1; }
+  .motorcycle-game .combine-two-game__header h2 { font-size: 1rem; }
+  .motorcycle-game__scene { grid-column: 1; grid-row: 2; }
+  .motorcycle-game__controls, .motorcycle-game__setup, .motorcycle-game__complete { grid-column: 2; grid-row: 2; align-self: center; }
+  .motorcycle-game__panel:has(.motorcycle-game__setup) .motorcycle-game__scene { display: none; }
+  .motorcycle-game__panel:has(.motorcycle-game__setup) .motorcycle-game__setup { grid-column: 1 / -1; overflow: auto; max-height: 100%; }
+  .motorcycle-game__setup > p { font-size: .75rem; line-height: 1.1; }
+  .motorcycle-game__setup legend { margin-bottom: 3px; font-size: .8rem; }
+  .motorcycle-game__setup .combine-two-game__setup-options { gap: 4px; }
+  .motorcycle-game__setup .addition-setup__start { min-height: 34px; margin-top: 4px; padding: 3px 8px; }
+  .motorcycle-game__controls { gap: 2px; min-height: 0; }
+  .motorcycle-game__instruction { font-size: .75rem; }
+  .motorcycle-game__equation { font-size: 1.45rem; }
+  .motorcycle-game__choices button { min-height: 37px; font-size: .85rem; }
+  .motorcycle-game__choices button strong { font-size: 1.1rem; }
+  .motorcycle-road__number { min-width: 40px; min-height: 32px; border-width: 2px; border-radius: 9px; font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motorcycle-road__stripe, .motorcycle-road__post, .motorcycle-road__bike img, .motorcycle-road__wheel { animation: none; }
+  .motorcycle-road__surface--fork, .motorcycle-road__surface--straight, .motorcycle-road__number, .motorcycle-road__bike, .motorcycle-road__impact { animation-duration: .01ms; }
+}

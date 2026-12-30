@@ -24,6 +24,7 @@ function PuzzleGameScreen() {
     { key: 'interactiveShoot', image: '/img/games/shoot/shoot-card.png', description: 'interactiveShootDescription' },
     { key: 'interactiveGap', image: '/img/games/gap/gap-card.png', description: 'interactiveGapDescription' },
     { key: 'interactiveAddSubtract', image: '/img/games/add-subtract/add-subtract-card.png', description: 'interactiveAddSubtractDescription' },
+    { key: 'interactiveCount', image: '/img/games/count/count-card.png' },
     { key: 'interactiveMultiplyDivide', image: '/img/games/multiply-divide/multiply-divide-card.png', description: 'interactiveMultiplyDivideDescription' },
     { key: 'readingSection', image: '/img/games/letters/book.svg' },
     { key: 'interactiveBliblin' },

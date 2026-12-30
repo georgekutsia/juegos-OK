@@ -1,0 +1,51 @@
+.math-victory-okina {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 80%, #fff8cc 0%, #e8f7ff 55%, #cceee4 100%);
+}
+
+.math-victory-okina__image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 96%;
+  object-fit: contain;
+  object-position: center bottom;
+  animation: math-okina-celebrate 850ms cubic-bezier(.2, 1.4, .45, 1) both;
+}
+
+.math-victory-okina__confetti {
+  position: absolute;
+  z-index: 2;
+  top: 38%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  transform: scale(2.5);
+  pointer-events: none;
+}
+
+.addition-race--complete > .math-victory-okina { height: clamp(120px, 42cqh, 320px); }
+
+@keyframes math-okina-celebrate {
+  from { opacity: 0; transform: translateY(28%) scale(.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 500px) { .math-victory-okina__confetti { transform: scale(1.9); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .math-victory-okina__image { animation: none; }
+  .math-victory-okina__confetti .finish-confetti-piece {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--confetti-x)), calc(5px + var(--confetti-y))) rotate(var(--confetti-rotation));
+  }
+}

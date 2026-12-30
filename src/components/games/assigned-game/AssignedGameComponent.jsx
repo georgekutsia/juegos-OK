@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Context } from '../../../shared/context';
 import ButtonReturnComponent from '../../buttons/button-return/ButtonReturnComponent';
-import FinishConfetti from '../add-subtract-game/FinishConfetti';
+import MathVictoryOkina from '../add-subtract-game/MathVictoryOkina';
 import AssignedTrainScene from './AssignedTrainScene';
 import { additionAnswerTimeLimits } from '../../../data/addSubtractGameData';
 import MathMaximumSelector from '../add-subtract-game/MathMaximumSelector';
@@ -12,12 +12,12 @@ import '../combine-two-game/combineTwoGame.css';
 import './assignedGame.css';
 import { useGameReady } from '../../../shared/gameReadyContext';
 
-function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
+function AssignedGameComponent({ returnToScreen, initialLevel = 'easy', initialOperationSteps = 1 }) {
   const { t } = useContext(Context);
   const gameReady = useGameReady();
   const level = assignedLevels.find(item => item.id === initialLevel) ?? assignedLevels[0];
   const [maximum, setMaximum] = useState(level.maximum);
-  const [problem, setProblem] = useState(() => createAssignedProblem(level.maximum));
+  const [problem, setProblem] = useState(() => createAssignedProblem(level.maximum, undefined, initialOperationSteps));
   const [wagons, setWagons] = useState(createAssignedTrain);
   const [phase, setPhase] = useState('setup');
   const [selection, setSelection] = useState({ sign: null, number: null });
@@ -48,14 +48,14 @@ function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
   }, [answerState, gameReady, phase, problem]);
 
   const nextQuestion = useCallback(() => {
-    const next = createAssignedProblem(maximum, problemRef.current);
+    const next = createAssignedProblem(maximum, problemRef.current, initialOperationSteps);
     problemRef.current = next;
     selectionRef.current = { sign: null, number: null };
     setProblem(next);
     setSelection(selectionRef.current);
     setAnswerState('idle');
     setFeedback('');
-  }, [maximum]);
+  }, [initialOperationSteps, maximum]);
 
   const updateTrain = useCallback(next => {
     trainRef.current = next;
@@ -132,11 +132,11 @@ function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
   };
 
   const onDeparture = useCallback(() => setPhase('complete'), []);
-  const equationLabel = t('assignedEquation', {
-    first: problem.first, result: problem.result,
-    sign: selection.sign ? t(selection.sign === '+' ? 'assignedPlus' : 'assignedMinus') : t('assignedMissingSign'),
-    number: level.missingNumber ? selection.number ?? t('assignedMissingNumber') : problem.second,
-  });
+  const selectedSign = selection.sign ? t(selection.sign === '+' ? 'assignedPlus' : 'assignedMinus') : t('assignedMissingSign');
+  const selectedNumber = level.missingNumber ? selection.number ?? t('assignedMissingNumber') : problem.second;
+  const equationLabel = initialOperationSteps === 1 ? t('assignedEquation', {
+    first: problem.first, result: problem.result, sign: selectedSign, number: selectedNumber,
+  }) : `${problem.first}, ${selectedSign}, ${selectedNumber}, ${problem.extra.map(step => `${step.sign === '-' ? '−' : '+'} ${step.number}`).join(', ')}, = ${problem.result}`;
 
   return <section className="combine-two-game assigned-game" aria-labelledby="assigned-title" data-phase={phase}>
     <div className="buttons-position-absolute"><ButtonReturnComponent returnToScreen={returnToScreen} /></div>
@@ -147,8 +147,8 @@ function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
         {level.timed && phase === 'playing' && <span className="combine-two-game__timer" role="timer" aria-live="off">{t('additionTimeRemaining', { seconds: remaining })}</span>}
       </header>
       <div className="combine-two-game__scene">
-        <AssignedTrainScene key={run} wagons={wagons} phase={phase} label={t('assignedScene', { count: surviving.length, connected: surviving.filter(wagon => wagon.connected).length })} onDeparture={onDeparture} />
-        {phase === 'complete' && <span className="combine-two-game__confetti" aria-hidden="true"><FinishConfetti /></span>}
+        {phase === 'complete' ? <MathVictoryOkina outfit="train" />
+          : <AssignedTrainScene key={run} wagons={wagons} phase={phase} label={t('assignedScene', { count: surviving.length, connected: surviving.filter(wagon => wagon.connected).length })} onDeparture={onDeparture} />}
       </div>
       {phase === 'setup' ? <div className="combine-two-game__setup">
         <p>{t(level.timed ? 'assignedHardRule' : level.missingNumber ? 'assignedMediumInstruction' : 'assignedEasyInstruction')}</p>
@@ -165,10 +165,11 @@ function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
         <button ref={replayRef} type="button" className="addition-setup__start" onClick={startRound}>{t('assignedPlayAgain')}</button>
       </div> : <div className="assigned-game__controls">
         <p className="assigned-game__instruction">{t(level.missingNumber ? 'assignedMediumInstruction' : 'assignedEasyInstruction')}</p>
-        <div className={`assigned-game__equation assigned-game__equation--${answerState}`} role="group" aria-label={equationLabel}>
+        <div className={`assigned-game__equation assigned-game__equation--${answerState}${initialOperationSteps > 1 ? ' assigned-game__equation--extended' : ''}`} role="group" aria-label={equationLabel}>
           <span aria-hidden="true">{problem.first}</span>
           <span className="assigned-game__blank" aria-hidden="true">{selection.sign === '-' ? '−' : selection.sign ?? '?'}</span>
           {level.missingNumber ? <span className="assigned-game__blank" aria-hidden="true">{selection.number ?? '?'}</span> : <span aria-hidden="true">{problem.second}</span>}
+          {problem.extra.map((step, index) => <span className="assigned-game__extra" key={index}>{step.sign === '-' ? '−' : '+'} {step.number}</span>)}
           <span aria-hidden="true">=</span><span className="combine-two-game__target" aria-hidden="true">{problem.result}</span>
         </div>
         <div className="assigned-game__choices">
@@ -185,5 +186,5 @@ function AssignedGameComponent({ returnToScreen, initialLevel = 'easy' }) {
   </section>;
 }
 
-AssignedGameComponent.propTypes = { returnToScreen: PropTypes.func.isRequired, initialLevel: PropTypes.string };
+AssignedGameComponent.propTypes = { returnToScreen: PropTypes.func.isRequired, initialLevel: PropTypes.string, initialOperationSteps: PropTypes.number };
 export default AssignedGameComponent;

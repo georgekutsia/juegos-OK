@@ -66,3 +66,7 @@ export { default as CombineTwoGameComponent } from './games/combine-two-game/Com
 export { default as SubtractTwoGameComponent } from './games/subtract-two-game/SubtractTwoGameComponent';
 export { default as AssignedGameComponent } from './games/assigned-game/AssignedGameComponent';
 export { default as ChainedTwoGameComponent } from './games/chained-two-game/ChainedTwoGameComponent';
+export { default as FarmAgitatedGameComponent } from './games/farm-agitated-game/FarmAgitatedGameComponent';
+export { default as BalloonCountGameComponent } from './games/balloon-count-game/BalloonCountGameComponent';
+export { default as FootballCountGameComponent } from './games/football-count-game/FootballCountGameComponent';
+export { default as MathMotorcycleGameComponent } from './games/math-motorcycle-game/MathMotorcycleGameComponent';

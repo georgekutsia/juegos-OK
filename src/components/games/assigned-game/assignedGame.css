@@ -1,6 +1,9 @@
 .assigned-game__controls { display: grid; justify-items: center; gap: 10px; }
 .assigned-game__instruction { margin: 0; font-size: .95rem; }
 .assigned-game__equation { display: flex; justify-content: center; align-items: center; gap: clamp(5px, 2cqw, 16px); color: var(--dark-violet); font-size: clamp(1.7rem, 6cqh, 3rem); font-weight: 800; }
+.assigned-game__equation--extended { flex-wrap: wrap; max-width: 100%; gap: 5px 8px; font-size: clamp(1.3rem, 4cqh, 2rem); }
+.assigned-game__equation--extended .assigned-game__blank { width: clamp(40px, 10cqw, 65px); height: 50px; }
+.assigned-game__extra { white-space: nowrap; }
 .assigned-game__blank { display: grid; place-items: center; width: clamp(48px, 12cqw, 80px); height: 62px; border: 3px dashed #8e60a8; border-radius: 15px; background: #f4eafb; }
 .assigned-game__equation--correct .assigned-game__blank { border-style: solid; border-color: #24743f; background: #e0f5e5; color: #195b30; }
 .assigned-game__equation--incorrect .assigned-game__blank, .assigned-game__equation--timeout .assigned-game__blank { border-style: solid; border-color: #b83232; background: #ffe3e3; color: #8f2424; }

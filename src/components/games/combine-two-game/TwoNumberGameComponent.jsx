@@ -6,14 +6,14 @@ import { combineTwoAnswerFeedbackMs, combineTwoCollapseMs, combineTwoDamageLimit
 import { additionAnswerTimeLimits } from '../../../data/addSubtractGameData';
 import MathMaximumSelector from '../add-subtract-game/MathMaximumSelector';
 import CoasterScene from './CoasterScene';
-import FinishConfetti from '../add-subtract-game/FinishConfetti';
+import MathVictoryOkina from '../add-subtract-game/MathVictoryOkina';
 import '../add-subtract-game/addSubtractGame.css';
 import './combineTwoGame.css';
 import BalloonScene from '../subtract-two-game/BalloonScene';
 import { createSubtractTwoProblem, isSubtractTwoAnswer, subtractTwoCrowFlightMs, subtractTwoDeflationMs } from '../../../data/subtractTwoGameData';
 import { useGameReady } from '../../../shared/gameReadyContext';
 
-function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant = 'combineTwo' }) {
+function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', initialOperationSteps = 1, variant = 'combineTwo' }) {
   const { t } = useContext(Context);
   const gameReady = useGameReady();
   const isSubtract = variant === 'subtractTwo';
@@ -24,7 +24,7 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
   const level = combineTwoLevels[levelIndex];
   const isTimed = Boolean(level.timed);
   const [maximum, setMaximum] = useState(level.maximum);
-  const [problem, setProblem] = useState(() => createProblem(level.maximum, undefined, level.hasGivenNumber));
+  const [problem, setProblem] = useState(() => createProblem(level.maximum, undefined, level.hasGivenNumber, initialOperationSteps));
   const { target } = problem;
   const [values, setValues] = useState(() => getCombineTwoInitialValues(problem));
   const [activeField, setActiveField] = useState(problem.fixedIndex === null ? 0 : 1 - problem.fixedIndex);
@@ -75,8 +75,8 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
   }, []);
 
   const nextProblem = useCallback(() => {
-    replaceProblem(createProblem(maximum, problemRef.current.target, level.hasGivenNumber));
-  }, [createProblem, level.hasGivenNumber, maximum, replaceProblem]);
+    replaceProblem(createProblem(maximum, problemRef.current.target, level.hasGivenNumber, initialOperationSteps));
+  }, [createProblem, initialOperationSteps, level.hasGivenNumber, maximum, replaceProblem]);
 
   const expireQuestion = useCallback(() => {
     if (processingRef.current) return;
@@ -147,7 +147,7 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
       expireQuestion();
       return;
     }
-    if (checkAnswer(candidate, target, maximum)) {
+    if (checkAnswer(candidate, problem.baseTarget, maximum)) {
       processingRef.current = true;
       const nextCorrect = correct + 1;
       setAnswerState('correct');
@@ -212,13 +212,13 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
           {isTimed && ['playing', 'crest', 'descending'].includes(phase) && <span className="combine-two-game__timer" role="timer" aria-live="off">{t('additionTimeRemaining', { seconds: timeRemaining })}</span>}
         </header>
         <div className="combine-two-game__scene">
-          {isSubtract ? <BalloonScene key={run} progress={correct} phase={phase} crows={brokenSupports} color={level.rail} label={gameText(phase === 'collapsing' || phase === 'lost' ? 'combineTwoCollapsedScene' : 'combineTwoScene', { count: brokenSupports, weights: combineTwoSteps - correct })} onArrival={onArrival} />
-            : <CoasterScene key={run} progress={correct} phase={phase} brokenSupports={brokenSupports} beams={level.beams} rail={level.rail} label={t(phase === 'collapsing' || phase === 'lost' ? 'combineTwoCollapsedScene' : brokenSupports ? 'combineTwoDamagedScene' : 'combineTwoScene', { count: brokenSupports })} onArrival={onArrival} />}
-          {phase === 'complete' && <span className="combine-two-game__confetti" aria-hidden="true"><FinishConfetti /></span>}
+          {phase === 'complete' ? <MathVictoryOkina outfit={isSubtract ? 'balloon' : 'coaster'} />
+            : isSubtract ? <BalloonScene key={run} progress={correct} phase={phase} crows={brokenSupports} color={level.rail} label={gameText(phase === 'collapsing' || phase === 'lost' ? 'combineTwoCollapsedScene' : 'combineTwoScene', { count: brokenSupports, weights: combineTwoSteps - correct })} onArrival={onArrival} />
+              : <CoasterScene key={run} progress={correct} phase={phase} brokenSupports={brokenSupports} beams={level.beams} rail={level.rail} label={t(phase === 'collapsing' || phase === 'lost' ? 'combineTwoCollapsedScene' : brokenSupports ? 'combineTwoDamagedScene' : 'combineTwoScene', { count: brokenSupports })} onArrival={onArrival} />}
         </div>
         {phase === 'setup' ? (
           <div className="combine-two-game__setup">
-            <p>{isSubtract && isTimed ? t('subtractTwoHardRule') : gameText(level.hasGivenNumber ? 'combineTwoMissingInstruction' : 'combineTwoInstruction')}</p>
+            <p>{initialOperationSteps > 1 ? t('mathExtendedBoxesInstruction') : isSubtract && isTimed ? t('subtractTwoHardRule') : gameText(level.hasGivenNumber ? 'combineTwoMissingInstruction' : 'combineTwoInstruction')}</p>
             <div className="combine-two-game__setup-options">
               <MathMaximumSelector maximum={maximum} onChange={setMaximum} labelKey={isSubtract ? 'subtractionChooseMaximum' : 'additionChooseMaximum'} />
               {isTimed && <fieldset>
@@ -237,8 +237,8 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
           </div>
         ) : (
           <form className="combine-two-game__controls" onSubmit={event => { event.preventDefault(); validate(valuesRef.current, true); }}>
-            <p id="combine-two-instruction" className="combine-two-game__instruction">{gameText(level.hasGivenNumber ? 'combineTwoMissingInstruction' : 'combineTwoInstruction')}</p>
-            <div className="combine-two-game__equation" aria-describedby="combine-two-instruction">
+            <p id="combine-two-instruction" className="combine-two-game__instruction">{initialOperationSteps > 1 ? t('mathExtendedBoxesInstruction') : gameText(level.hasGivenNumber ? 'combineTwoMissingInstruction' : 'combineTwoInstruction')}</p>
+            <div className={`combine-two-game__equation${initialOperationSteps > 1 ? ' combine-two-game__equation--extended' : ''}`} aria-describedby="combine-two-instruction">
               {values.map((value, index) => {
                 const given = index === problem.fixedIndex;
                 return <div className="combine-two-game__operand" key={index}>
@@ -255,6 +255,7 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
                   aria-invalid={!given && answerState === 'incorrect' ? 'true' : undefined}
                   className={`combine-two-game__input${given ? ' combine-two-game__input--given' : activeField === index ? ' combine-two-game__input--active' : ''}${!given && answerState !== 'idle' ? ` combine-two-game__input--${answerState}` : ''}`} />
               </div>; })}
+              {problem.extra.map((step, index) => <span className="combine-two-game__extra" key={index}><span aria-hidden="true">{step.sign === '-' ? '−' : '+'}</span> {step.number}</span>)}
               <span aria-hidden="true">=</span>
               <output className="combine-two-game__target" aria-label={gameText('combineTwoTarget')} aria-live="polite">{target}</output>
             </div>
@@ -272,6 +273,6 @@ function TwoNumberGameComponent({ returnToScreen, initialLevel = 'easy', variant
   );
 }
 
-TwoNumberGameComponent.propTypes = { returnToScreen: PropTypes.func.isRequired, initialLevel: PropTypes.string, variant: PropTypes.oneOf(['combineTwo', 'subtractTwo']) };
+TwoNumberGameComponent.propTypes = { returnToScreen: PropTypes.func.isRequired, initialLevel: PropTypes.string, initialOperationSteps: PropTypes.number, variant: PropTypes.oneOf(['combineTwo', 'subtractTwo']) };
 
 export default TwoNumberGameComponent;

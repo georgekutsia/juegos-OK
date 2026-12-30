@@ -16,12 +16,15 @@ export function createCombineTwoTarget(maximum, previous) {
   return target === previous ? (target === maximum ? 2 : target + 1) : target;
 }
 
-export function createCombineTwoProblem(maximum, previous, hasGivenNumber = false) {
-  const target = createCombineTwoTarget(maximum, previous);
+export function createCombineTwoProblem(maximum, previous, hasGivenNumber = false, operationSteps = 1) {
+  const baseTarget = createCombineTwoTarget(maximum, previous);
+  const { extra, result } = appendBoundedOperations(baseTarget, maximum, normalizeMathOperationSteps(operationSteps) - 1);
   return {
-    target,
+    target: result,
+    baseTarget,
+    extra,
     fixedIndex: hasGivenNumber ? (Math.random() < 0.5 ? 0 : 1) : null,
-    fixedNumber: hasGivenNumber ? 1 + Math.floor(Math.random() * (target - 1)) : null,
+    fixedNumber: hasGivenNumber ? 1 + Math.floor(Math.random() * (baseTarget - 1)) : null,
   };
 }
 
@@ -34,3 +37,4 @@ export function isCombineTwoAnswer(values, target, maximum = Infinity) {
     && target <= maximum
     && Number(values[0]) + Number(values[1]) === target;
 }
+import { appendBoundedOperations, normalizeMathOperationSteps } from './mathExpressionData.js';

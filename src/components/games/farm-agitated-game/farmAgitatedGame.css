@@ -1,0 +1,75 @@
+.screens-box.game-screen--playing:has(.farm-game) { container: farm-game-viewport / size; }
+.farm-game .farm-game__panel { grid-template-rows: auto minmax(100px, 1fr) auto; }
+.farm-game__progress { color: var(--dark-violet); font-size: .85rem; font-weight: 700; }
+.farm-game__scene { overflow: hidden; border-radius: 20px; }
+.farm-game .math-victory-okina__confetti { transform: scale(2.7); }
+.farm-scene { position: relative; width: 100%; height: 100%; min-height: 100px; overflow: hidden; background: linear-gradient(#91d9f9 0%, #d7efff 50%, #b8db78 50%, #68b74a 100%); }
+.farm-scene__sun { position: absolute; top: 6%; right: 12%; width: min(7cqh, 48px); aspect-ratio: 1; border-radius: 50%; background: #ffe976; box-shadow: 0 0 24px #fff3a0; }
+.farm-scene__barn { position: absolute; top: 15%; left: 6%; width: 20%; height: 39%; border: 3px solid #9a4835; border-radius: 4px; background: repeating-linear-gradient(90deg, #c6533f 0 14%, #ae4234 14% 17%); box-shadow: 3px 4px 0 #79432e; }
+.farm-scene__barn::before { content: ''; position: absolute; left: -9%; bottom: 98%; width: 118%; height: 22%; background: #713e3b; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.farm-scene__barn-door { position: absolute; left: 33%; bottom: 0; width: 34%; height: 50%; border: 3px solid #fff4d9; border-bottom: 0; border-radius: 16px 16px 0 0; background: #714136; }
+.farm-scene__fence { position: absolute; top: 48%; left: 26%; right: 2%; height: 12%; border-top: 5px solid #f5e3b8; border-bottom: 5px solid #f5e3b8; background: repeating-linear-gradient(90deg, transparent 0 9%, #f5e3b8 9% 11%, transparent 11% 20%); opacity: .9; }
+.farm-scene__field { position: absolute; inset: 55% 0 0; background: repeating-linear-gradient(165deg, transparent 0 24px, rgb(29 111 42 / 14%) 25px 27px, transparent 28px 48px); }
+.farm-scene__animals { position: absolute; inset: 50% 1% 1%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px 5px; }
+.farm-scene__group { position: relative; min-width: 0; min-height: 0; clip-path: inset(-70% -12% -20% -12%); }
+.farm-scene__animal { position: absolute; display: grid; place-items: end center; width: 33%; height: 48%; min-width: 0; min-height: 0; filter: drop-shadow(1px 3px 2px rgb(22 66 19 / 45%)); }
+.farm-scene__animal img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center bottom; transform: scale(var(--farm-animal-scale)); transform-origin: center bottom; }
+.farm-scene__animal span { font-size: clamp(18px, 5cqh, 42px); line-height: 1; }
+.farm-scene__animal--entering { animation: farm-enter 700ms ease-out both; }
+.farm-scene__animal--leaving { animation: farm-leave 900ms ease-in forwards; }
+@keyframes farm-enter { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+@keyframes farm-leave { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.5); } }
+.farm-game__setup > p { margin: 0 0 8px; }
+.farm-game__setup fieldset { margin: 0; padding: 0; border: 0; }
+.farm-game__setup legend { float: none; margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.farm-game__setup .math-maximum-selector__options { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.farm-game__setup .addition-setup__start { margin-top: 10px; }
+.farm-game__controls { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.farm-game__event { margin: 0; color: #344f20; font-size: .9rem; font-weight: 700; }
+.farm-game__question { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--dark-violet); font-size: clamp(1rem, 3cqh, 1.4rem); font-weight: 800; }
+.farm-game__question input { width: 78px; height: 48px; border: 3px solid var(--dark-violet); border-radius: 14px; background: #f6eafa; color: var(--dark-violet); font: inherit; text-align: center; }
+.farm-game__question input:focus-visible { outline: 3px solid var(--dark-blue); outline-offset: 3px; }
+.farm-game__question input[aria-invalid="true"] { border-color: #b83232; background: #ffe3e3; }
+.farm-game__keypad { width: min(100%, 384px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.farm-game__keypad .addition-number-pad__erase { grid-column: 6; grid-row: 1; }
+.farm-game__keypad .addition-number-pad__zero { grid-column: 5; grid-row: 2; }
+.farm-game__keypad .addition-number-pad__enter { grid-column: 6; grid-row: 2; }
+.farm-game__complete h3 { margin: 0; color: var(--dark-violet); font-size: 1.3rem; }
+.farm-game__complete .addition-setup__start { margin-top: 10px; }
+.add-subtract-game__mode .math-farm-preview { display: grid; place-items: center; overflow: hidden; border-radius: 10px; background: linear-gradient(#a5dfff 55%, #77be56 55%); }
+.add-subtract-game__mode .math-farm-preview img { width: 32%; height: 85%; object-fit: contain; }
+@container farm-game-viewport (max-width: 500px) and (min-height: 480px) {
+  .farm-game .math-victory-okina__confetti { transform: scale(2.1); }
+  .farm-game__keypad { width: min(100%, 228px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .farm-game__keypad .addition-number-pad__erase, .farm-game__keypad .addition-number-pad__zero, .farm-game__keypad .addition-number-pad__enter { grid-column: auto; grid-row: auto; }
+}
+@container farm-game-viewport (max-width: 500px) and (max-height: 600px) and (min-height: 421px) {
+  .farm-game__keypad { width: min(100%, 384px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .farm-game__keypad .addition-number-pad__erase { grid-column: 6; grid-row: 1; }
+  .farm-game__keypad .addition-number-pad__zero { grid-column: 5; grid-row: 2; }
+  .farm-game__keypad .addition-number-pad__enter { grid-column: 6; grid-row: 2; }
+}
+@container farm-game-viewport (max-height: 420px) {
+  .farm-game { padding: 46px 4px 4px; }
+  .farm-game .farm-game__panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 8px; padding: 6px; }
+  .farm-game .combine-two-game__header { grid-column: 1 / -1; }
+  .farm-game .combine-two-game__header h2 { font-size: 1rem; }
+  .farm-game__scene { grid-column: 1; grid-row: 2; }
+  .farm-game__controls, .farm-game__setup, .farm-game__complete { grid-column: 2; grid-row: 2; align-self: center; }
+  .farm-game__setup { overflow: auto; max-height: 100%; }
+  .farm-game__panel:has(.farm-game__setup) .farm-game__scene { display: none; }
+  .farm-game__panel:has(.farm-game__setup) .farm-game__setup { grid-column: 1 / -1; }
+  .farm-game__controls { gap: 2px; }
+  .farm-game__event { font-size: .75rem; line-height: 1.1; }
+  .farm-game__question { font-size: .9rem; }
+  .farm-game__question input { width: 56px; height: 32px; border-radius: 8px; }
+  .farm-game__keypad { width: min(100%, 300px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .farm-game__keypad button, .farm-game__time-options button { min-height: 30px; padding: 2px; }
+  .farm-game__setup > p { font-size: .75rem; line-height: 1.1; }
+  .farm-game__setup legend { font-size: .8rem; margin-bottom: 3px; }
+  .farm-game__setup .combine-two-game__setup-options { gap: 4px; }
+  .farm-game__setup .addition-setup__start { min-height: 34px; margin-top: 4px; padding: 3px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .farm-scene__animal--entering, .farm-scene__animal--leaving { animation-duration: .01ms; }
+}

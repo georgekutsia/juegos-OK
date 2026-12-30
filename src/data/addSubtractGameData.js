@@ -1,3 +1,5 @@
+import { normalizeMathOperationSteps, splitPositiveTotal } from './mathExpressionData.js';
+
 export const mathVehicles = {
   blueStandard: {
     image: '/img/games/add-subtract/vehicles/blue-car-body.png',
@@ -17,6 +19,10 @@ export const mathGameModes = [
   { id: 'subtractTwo', nameKey: 'subtractTwo', illustration: 'balloon' },
   { id: 'assigned', nameKey: 'assigned', illustration: 'train' },
   { id: 'chainedTwo', nameKey: 'chainedTwo', illustration: 'elevator' },
+  { id: 'farmAgitated', nameKey: 'farmAgitated', illustration: 'farm' },
+  { id: 'balloonCount', nameKey: 'balloonCount', illustration: 'countBalloons' },
+  { id: 'footballCount', nameKey: 'footballCount', illustration: 'football' },
+  { id: 'mathMotorcycle', nameKey: 'mathMotorcycle', illustration: 'motorcycle' },
   { id: 'multiplication', nameKey: 'addSubtractMultiplication', vehicle: 'blueStandard', available: false },
   { id: 'division', nameKey: 'addSubtractDivision', vehicle: 'blueStandard', available: false },
 ];
@@ -24,8 +30,9 @@ export const mathGameModes = [
 export const mathGameGroups = {
   addSubtract: {
     titleKey: 'interactiveAddSubtract',
-    modes: ['addition', 'subtraction', 'combineTwo', 'subtractTwo', 'assigned', 'chainedTwo'],
+    modes: ['addition', 'subtraction', 'combineTwo', 'subtractTwo', 'assigned', 'chainedTwo', 'mathMotorcycle'],
   },
+  count: { titleKey: 'interactiveCount', modes: ['farmAgitated', 'balloonCount', 'footballCount'] },
   multiplyDivide: { titleKey: 'interactiveMultiplyDivide', modes: ['multiplication', 'division'] },
 };
 
@@ -36,6 +43,12 @@ export const mathDifficultyLevels = [
 ];
 
 export const additionMaximumOptions = [10, 20, 30, 50, 100];
+export const createAdditionProblem = (maximum, operationSteps = 1) => {
+  const steps = normalizeMathOperationSteps(operationSteps);
+  const answer = steps + 1 + Math.floor(Math.random() * (maximum - steps));
+  const numbers = splitPositiveTotal(answer, steps + 1);
+  return { firstNumber: numbers[0], secondNumber: numbers[1], numbers, signs: Array(steps).fill('+'), answer };
+};
 export const mathRaceSteps = 5;
 export const additionPlayerMoveDurationMs = 1920;
 export const subtractionBalloonCount = 30;
@@ -52,13 +65,16 @@ export const getSubtractionCrowPhase = (index, elapsedMs, durationMs) => {
 
 // Reserve at least one balloon for each remaining question, and enough capacity
 // to use all 30 by the fifth answer, even with the smallest maximum (10).
-export const createSubtractionProblem = (maximum, remainingBalloons, completedRounds) => {
+export const createSubtractionProblem = (maximum, remainingBalloons, completedRounds, operationSteps = 1) => {
+  const steps = normalizeMathOperationSteps(operationSteps);
   const futureRounds = mathRaceSteps - completedRounds - 1;
-  const minimumAnswer = Math.max(1, remainingBalloons - futureRounds * (maximum - 1));
-  const maximumAnswer = Math.min(maximum - 1, remainingBalloons - futureRounds);
+  const maximumPerRound = maximum - steps;
+  const minimumAnswer = Math.max(1, remainingBalloons - futureRounds * maximumPerRound);
+  const maximumAnswer = Math.min(maximumPerRound, remainingBalloons - futureRounds);
   const answer = minimumAnswer + Math.floor(Math.random() * (maximumAnswer - minimumAnswer + 1));
-  const firstNumber = answer + 1 + Math.floor(Math.random() * (maximum - answer));
-  return { firstNumber, secondNumber: firstNumber - answer, answer };
+  const firstNumber = answer + steps + Math.floor(Math.random() * (maximum - answer - steps + 1));
+  const numbers = [firstNumber, ...splitPositiveTotal(firstNumber - answer, steps)];
+  return { firstNumber, secondNumber: numbers[1], numbers, signs: Array(steps).fill('-'), answer };
 };
 
 export const additionOpponentSpeeds = [

@@ -1,0 +1,81 @@
+.screens-box.game-screen--playing:has(.balloon-count-game) { container: balloon-count-viewport / size; }
+.balloon-count-game .balloon-count-game__panel { grid-template-rows: auto minmax(100px, 1fr) auto; }
+.balloon-count-game__scene { overflow: hidden; border-radius: 20px; }
+.balloon-count-scene, .balloon-count-game__thinking { position: relative; width: 100%; height: 100%; min-height: 100px; overflow: hidden; background: linear-gradient(#80ccf6, #ddf5ff 88%, #9dce6c); }
+.balloon-count-scene__cloud { position: absolute; width: 15%; height: 9%; border-radius: 100px; background: rgb(255 255 255 / 75%); box-shadow: 22px -7px 0 2px rgb(255 255 255 / 70%), 43px 1px 0 -2px rgb(255 255 255 / 70%); }
+.balloon-count-scene__cloud--one { top: 17%; left: 10%; }
+.balloon-count-scene__cloud--two { top: 35%; right: 21%; transform: scale(.7); }
+.balloon-count-scene__balloon { position: absolute; top: calc(100% + 10px); z-index: 1; width: clamp(34px, 6cqw, 56px); height: 76px; transform: translateX(-50%); animation: balloon-count-rise linear forwards; }
+.balloon-count-scene__balloon--red { --balloon-base: #ec3246; --balloon-light: #ff8291; --balloon-dark: #b8192e; }
+.balloon-count-scene__balloon--blue { --balloon-base: #337fe9; --balloon-light: #8ac2ff; --balloon-dark: #2052ab; }
+.balloon-count-scene__balloon--yellow { --balloon-base: #f9c82e; --balloon-light: #ffec89; --balloon-dark: #c49311; }
+.balloon-count-scene__sway { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 25%; animation: balloon-count-sway 1250ms ease-in-out infinite alternate; }
+.balloon-count-scene__body { display: block; width: 100%; height: 68%; border: 1px solid var(--balloon-dark); border-radius: 50% 50% 46% 46%; background: radial-gradient(circle at 30% 25%, var(--balloon-light) 0%, var(--balloon-base) 38%, var(--balloon-dark) 100%); box-shadow: inset -4px -3px 6px rgb(70 0 0 / 13%), 2px 3px 5px rgb(0 56 105 / 18%); }
+.balloon-count-scene__knot { position: absolute; top: 66%; left: 42%; width: 16%; height: 8%; background: var(--balloon-dark); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.balloon-count-scene__string { position: absolute; top: 73%; left: 50%; width: 1px; height: 27%; border-left: 1.5px solid #6d6271; transform: rotate(7deg); transform-origin: top; }
+.balloon-count-scene__balloon--preview { animation: none; top: 42%; }
+.balloon-count-scene__balloon--preview:nth-of-type(4) { top: 19%; }
+.balloon-count-scene__balloon--preview:nth-of-type(5) { top: 34%; }
+@keyframes balloon-count-rise { from { top: calc(100% + 10px); } to { top: -78px; } }
+@keyframes balloon-count-sway { from { transform: translateX(-6px) rotate(-5deg); } to { transform: translateX(6px) rotate(5deg); } }
+.balloon-count-game__thinking { display: grid; place-items: end center; background: radial-gradient(ellipse at 50% 85%, #fff8cc, #d9f3ff 70%); }
+.balloon-count-game__thinking img { width: auto; max-width: 100%; height: 96%; object-fit: contain; object-position: center bottom; }
+.balloon-count-game__setup > p { margin: 0 0 8px; }
+.balloon-count-game__setup fieldset { margin: 0; padding: 0; border: 0; }
+.balloon-count-game__setup legend { float: none; margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.balloon-count-game__setup .math-maximum-selector__options { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.balloon-count-game__setup .addition-setup__start { margin-top: 10px; }
+.balloon-count-game__options { flex-wrap: wrap; }
+.balloon-count-game__options button { min-width: 60px; }
+.balloon-count-game__watch { align-self: center; margin: 0; color: var(--dark-violet); font-size: 1.1rem; font-weight: 800; }
+.balloon-count-game__progress { color: var(--dark-violet); font-size: .85rem; font-weight: 700; }
+.balloon-count-game__controls { display: grid; justify-items: center; gap: 5px; min-width: 0; }
+.balloon-count-game__question { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; color: var(--dark-violet); font-size: clamp(.95rem, 3cqh, 1.3rem); font-weight: 800; }
+.balloon-count-game__question input { width: 76px; height: 48px; border: 3px solid var(--dark-violet); border-radius: 14px; background: #f6eafa; color: var(--dark-violet); font: inherit; text-align: center; }
+.balloon-count-game__question input:focus-visible { outline: 3px solid var(--dark-blue); outline-offset: 3px; }
+.balloon-count-game__question input[aria-invalid="true"] { border-color: #b83232; background: #ffe3e3; }
+.balloon-count-game__swatch { width: 20px; height: 24px; border-radius: 50%; box-shadow: inset -3px -3px 3px rgb(0 0 0 / 15%); }
+.balloon-count-game__swatch--red { background: #ec3246; }
+.balloon-count-game__swatch--blue { background: #337fe9; }
+.balloon-count-game__swatch--yellow { background: #f9c82e; }
+.balloon-count-game__keypad { width: min(100%, 384px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.balloon-count-game__keypad .addition-number-pad__erase { grid-column: 6; grid-row: 1; }
+.balloon-count-game__keypad .addition-number-pad__zero { grid-column: 5; grid-row: 2; }
+.balloon-count-game__keypad .addition-number-pad__enter { grid-column: 6; grid-row: 2; }
+.balloon-count-game__complete h3 { margin: 0; color: var(--dark-violet); font-size: 1.25rem; }
+.balloon-count-game__complete .addition-setup__start { margin-top: 10px; }
+.add-subtract-game__mode .math-balloon-count-preview { position: relative; display: block; overflow: hidden; border-radius: 10px; background: linear-gradient(#a6dfff, #e1f6ff); }
+.math-balloon-count-preview i { position: absolute; top: 15%; left: 12%; width: 17%; height: 42%; border-radius: 50%; background: radial-gradient(circle at 28% 22%, #ff9a9f, #df3145 64%, #ad1932); }
+.math-balloon-count-preview i:nth-child(2) { top: 25%; left: 43%; }
+.math-balloon-count-preview i:nth-child(3) { top: 8%; left: 72%; }
+.math-balloon-count-preview i::after { content: ''; position: absolute; top: 100%; left: 50%; height: 54%; border-left: 1px solid #666; }
+@container balloon-count-viewport (max-width: 500px) and (min-height: 480px) {
+  .balloon-count-game__keypad { width: min(100%, 228px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .balloon-count-game__keypad .addition-number-pad__erase, .balloon-count-game__keypad .addition-number-pad__zero, .balloon-count-game__keypad .addition-number-pad__enter { grid-column: auto; grid-row: auto; }
+}
+@container balloon-count-viewport (max-width: 500px) and (max-height: 600px) and (min-height: 421px) {
+  .balloon-count-game__keypad { width: min(100%, 384px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .balloon-count-game__keypad .addition-number-pad__erase { grid-column: 6; grid-row: 1; }
+  .balloon-count-game__keypad .addition-number-pad__zero { grid-column: 5; grid-row: 2; }
+  .balloon-count-game__keypad .addition-number-pad__enter { grid-column: 6; grid-row: 2; }
+}
+@container balloon-count-viewport (max-height: 420px) {
+  .balloon-count-game { padding: 46px 4px 4px; }
+  .balloon-count-game .balloon-count-game__panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 8px; padding: 6px; }
+  .balloon-count-game .combine-two-game__header { grid-column: 1 / -1; }
+  .balloon-count-game .combine-two-game__header h2 { font-size: 1rem; }
+  .balloon-count-game__scene { grid-column: 1; grid-row: 2; }
+  .balloon-count-game__controls, .balloon-count-game__setup, .balloon-count-game__complete, .balloon-count-game__watch { grid-column: 2; grid-row: 2; align-self: center; }
+  .balloon-count-game__panel:has(.balloon-count-game__setup) .balloon-count-game__scene { display: none; }
+  .balloon-count-game__panel:has(.balloon-count-game__setup) .balloon-count-game__setup { grid-column: 1 / -1; overflow: auto; max-height: 100%; }
+  .balloon-count-game__setup > p { margin-bottom: 4px; font-size: .75rem; line-height: 1.1; }
+  .balloon-count-game__setup legend { margin-bottom: 3px; font-size: .8rem; }
+  .balloon-count-game__setup .combine-two-game__setup-options { gap: 4px; }
+  .balloon-count-game__options button, .balloon-count-game__keypad button { min-height: 30px; padding: 2px; }
+  .balloon-count-game__setup .addition-setup__start { min-height: 34px; margin-top: 4px; padding: 3px 8px; }
+  .balloon-count-game__question { gap: 4px; font-size: .85rem; }
+  .balloon-count-game__question input { width: 54px; height: 32px; border-radius: 8px; }
+  .balloon-count-game__controls { gap: 2px; }
+  .balloon-count-game__keypad { width: min(100%, 300px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .balloon-count-scene__sway { animation: none; } }

@@ -44,7 +44,7 @@ const hasPath = (value, height, maximum, tripsLeft, memo) => {
   return possible;
 };
 
-export function createChainedTwoProblem(value, height, maximum, tripsLeft = chainedTwoTrips) {
+export function createChainedTwoProblem(value, height, maximum, tripsLeft = chainedTwoTrips, operationSteps = 1) {
   const memo = new Map();
   const choices = availableProblems(value, height, maximum)
     .filter(problem => hasPath(problem.result, problem.targetHeight, maximum, tripsLeft - 1, memo));
@@ -53,7 +53,7 @@ export function createChainedTwoProblem(value, height, maximum, tripsLeft = chai
   let draw = Math.random() * totalWeight;
   for (const problem of choices) {
     draw -= problem.result ** 2;
-    if (draw < 0) return problem;
+    if (draw < 0) return { ...problem, ...expressionForResult(value, problem.result, maximum, normalizeMathOperationSteps(operationSteps), problem.sign) };
   }
   return null;
 }
@@ -63,3 +63,4 @@ export const isChainedTwoAnswer = (value, problem) =>
 
 export const isReachableFloor = (value, maximum) =>
   /^\d+$/.test(value) && Number(value) >= 0 && Number(value) <= maximum;
+import { expressionForResult, normalizeMathOperationSteps } from './mathExpressionData.js';

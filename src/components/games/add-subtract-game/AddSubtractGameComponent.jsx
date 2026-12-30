@@ -6,6 +6,7 @@ import {
   additionMaximumOptions,
   additionOpponentSpeeds,
   additionPlayerMoveDurationMs,
+  createAdditionProblem,
   createSubtractionProblem,
   subtractionBalloonCount,
   subtractionCrowCount,
@@ -23,22 +24,14 @@ import { Context } from '../../../shared/context';
 import './addSubtractGame.css';
 import SubtractionCraneScene from './SubtractionCraneScene';
 import FinishConfetti from './FinishConfetti';
+import MathVictoryOkina from './MathVictoryOkina';
 import CoasterScene from '../combine-two-game/CoasterScene';
 import BalloonScene from '../subtract-two-game/BalloonScene';
 import AssignedTrainScene from '../assigned-game/AssignedTrainScene';
 import ElevatorScene from '../chained-two-game/ElevatorScene';
+import { farmSpecies } from '../../../data/farmAgitatedGameData';
+import { formatMathExpression, mathGamesWithOperations, mathOperationStepsOptions, normalizeMathOperationSteps } from '../../../data/mathExpressionData';
 import { useGameReady } from '../../../shared/gameReadyContext';
-
-const createAdditionProblem = (maximum) => {
-  const firstNumber = Math.floor(Math.random() * (maximum - 1)) + 1;
-  const secondNumber = Math.floor(Math.random() * (maximum - firstNumber)) + 1;
-
-  return {
-    firstNumber,
-    secondNumber,
-    answer: firstNumber + secondNumber,
-  };
-};
 
 function MathCar({ vehicle, className = '', style, isMoving = false, isEngineRunning = false, showConfetti = false }) {
   return (
@@ -59,7 +52,17 @@ function MathCar({ vehicle, className = '', style, isMoving = false, isEngineRun
   );
 }
 
-function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', initialMode = null, initialLevel = null, onSelectLevel, onReturnToMenu }) {
+const mathStepsStorageKey = 'mathOperationStepsByGame';
+const readMathStepsByGame = () => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(mathStepsStorageKey) ?? '{}');
+    return Object.fromEntries(mathGamesWithOperations.map(mode => [mode, normalizeMathOperationSteps(stored?.[mode])]));
+  } catch {
+    return Object.fromEntries(mathGamesWithOperations.map(mode => [mode, 1]));
+  }
+};
+
+function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', initialMode = null, initialLevel = null, initialOperationSteps = 1, onSelectLevel, onReturnToMenu }) {
   const { t } = useContext(Context);
   const gameReady = useGameReady();
   const currentGroup = mathGameGroups[gameGroup] ?? mathGameGroups.addSubtract;
@@ -80,6 +83,8 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
   const orangePenaltyRef = useRef(0);
   const lilacPenaltyRef = useRef(0);
   const [view, setView] = useState(initialMode ? 'additionSetup' : 'menu');
+  const [stepsByGame, setStepsByGame] = useState(readMathStepsByGame);
+  const operationSteps = initialOperationSteps;
   const [selectedMode, setSelectedMode] = useState(initialMode);
   const [selectedLevel, setSelectedLevel] = useState(initialLevel);
   const [maximum, setMaximum] = useState(20);
@@ -90,7 +95,7 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
   const [orangePenaltyProgress, setOrangePenaltyProgress] = useState(0);
   const [lilacPenaltyProgress, setLilacPenaltyProgress] = useState(0);
   const [timeRemaining, setTimeRemaining] = useState(null);
-  const [problem, setProblem] = useState(() => createAdditionProblem(20));
+  const [problem, setProblem] = useState(() => createAdditionProblem(20, initialOperationSteps));
   const [answer, setAnswer] = useState('');
   const [correctAnswers, setCorrectAnswers] = useState(0);
   const [feedback, setFeedback] = useState('idle');
@@ -105,8 +110,8 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
   const hasNumberPad = mathGameModes.some(({ id }) => id === selectedMode);
   const isAnswerDisabled = feedback !== 'idle' || correctAnswers === mathRaceSteps || isCrowEnding;
   const generateProblem = useCallback((limit, solved = 0, popped = 0) => isSubtraction
-    ? createSubtractionProblem(limit, subtractionBalloonCount - popped, solved)
-    : createAdditionProblem(limit), [isSubtraction]);
+    ? createSubtractionProblem(limit, subtractionBalloonCount - popped, solved, operationSteps)
+    : createAdditionProblem(limit, operationSteps), [isSubtraction, operationSteps]);
 
   const selectedDifficulty = mathDifficultyLevels.find(({ id }) => id === selectedLevel);
   const isMediumRace = selectedLevel === 'medium';
@@ -327,13 +332,20 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
   };
 
   const selectLevel = (mode, level) => {
+    const steps = mathGamesWithOperations.includes(mode) ? stepsByGame[mode] : 1;
     if (onSelectLevel) {
-      onSelectLevel(mode, level);
+      onSelectLevel(mode, level, steps);
       return;
     }
     setSelectedMode(mode);
     setSelectedLevel(level);
     if (mode === 'addition' || mode === 'subtraction') setView('additionSetup');
+  };
+
+  const selectOperationSteps = (mode, steps) => {
+    const next = { ...stepsByGame, [mode]: normalizeMathOperationSteps(steps) };
+    setStepsByGame(next);
+    try { localStorage.setItem(mathStepsStorageKey, JSON.stringify(next)); } catch { /* The selection still works for this visit. */ }
   };
 
   const startAdditionRace = () => {
@@ -642,7 +654,7 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
                 {t('additionTimeRemaining', { seconds: timeRemaining ?? answerTimeLimitConfig.seconds })}
               </p>
             )}
-            <p className="addition-race__operation" aria-live="polite">{problem.firstNumber} <span aria-hidden="true">{isSubtraction ? '−' : '+'}</span> {problem.secondNumber} <span aria-hidden="true">=</span></p>
+            <p className={`addition-race__operation${operationSteps > 1 ? ' addition-race__operation--extended' : ''}`} aria-live="polite">{formatMathExpression(problem.numbers, problem.signs)} <span aria-hidden="true">=</span></p>
             <label htmlFor="addition-answer">{t('additionAnswerLabel')}</label>
             <div className="addition-race__answer-row">
               <input
@@ -687,7 +699,7 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
           <ButtonReturnComponent returnToScreen={returnToMenu} />
         </div>
         <div className="addition-race addition-race--complete">
-          {renderRaceTracks()}
+          <MathVictoryOkina outfit={isSubtraction ? 'crane' : 'race'} />
           <h2 id="addition-complete-title">{t(isSubtraction ? 'subtractionComplete' : 'additionRaceComplete')}</h2>
           <button className="addition-setup__start" type="button" onClick={startAdditionRace}>{t(isSubtraction ? 'subtractionPlayAgain' : 'additionPlayAgain')}</button>
         </div>
@@ -729,7 +741,18 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
                   : illustration === 'balloon' ? <span className="math-car math-balloon-preview"><BalloonScene preview label={t('subtractTwoPreview')} /></span>
                     : illustration === 'train' ? <span className="math-car math-train-preview"><AssignedTrainScene preview label={t('assignedPreview')} /></span>
                     : illustration === 'elevator' ? <span className="math-car math-elevator-preview"><ElevatorScene preview floor={10} target={18} maximum={10} side="right" phase="setup" rabbitsLeft={21} wetRabbits={0} label={t('chainedPreview')} /></span>
+                    : illustration === 'farm' ? <span className="math-car math-farm-preview" aria-hidden="true">{farmSpecies.slice(0, 3).map(animal => <img key={animal.id} src={animal.image} alt="" />)}</span>
+                    : illustration === 'countBalloons' ? <span className="math-car math-balloon-count-preview" aria-hidden="true"><i /><i /><i /></span>
+                    : illustration === 'football' ? <span className="math-car math-football-preview" aria-hidden="true"><img src="/img/games/football-count/okina-football.png" alt="" /><img src="/img/games/football-count/football.png" alt="" /></span>
+                    : illustration === 'motorcycle' ? <span className="math-car math-motorcycle-preview" aria-hidden="true"><img src="/img/games/math-motorcycle/monkey-motorcycle.png" alt="" /></span>
                   : <MathCar vehicle={vehicle} />}
+              {mathGamesWithOperations.includes(id) && <div className="math-operation-steps">
+                <label htmlFor={`math-steps-${id}`}>{t('mathStepsChoose')}</label>
+                <select id={`math-steps-${id}`} value={stepsByGame[id]} aria-describedby={`math-steps-help-${id}`} title={t(`mathStepsDescription_${stepsByGame[id]}`)} onChange={event => selectOperationSteps(id, Number(event.target.value))}>
+                  {mathOperationStepsOptions.map(steps => <option key={steps} value={steps} title={t(`mathStepsDescription_${steps}`)}>{t(`mathSteps_${steps}`)}</option>)}
+                </select>
+                <span id={`math-steps-help-${id}`} className="math-operation-steps__description">{t(`mathStepsDescription_${stepsByGame[id]}`)}</span>
+              </div>}
               <div className="add-subtract-game__levels" aria-label={`${t(nameKey)}: ${t('addSubtractChooseLevel')}`}>
                 {mathDifficultyLevels.map(({ id: levelId, nameKey: levelNameKey }) => (
                   <button

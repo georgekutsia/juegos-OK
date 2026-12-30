@@ -11,6 +11,9 @@
 .combine-two-game__instruction { margin: 0; font-size: 0.95rem; }
 .combine-two-game__equation { display: flex; align-items: center; justify-content: center; gap: clamp(5px, 2cqw, 18px); color: var(--dark-violet); font-size: clamp(1.5rem, 5cqh, 2.5rem); font-weight: 800; }
 .combine-two-game__operand { display: flex; align-items: center; gap: clamp(5px, 2cqw, 18px); }
+.combine-two-game__extra { white-space: nowrap; }
+.combine-two-game__equation--extended { flex-wrap: wrap; max-width: 100%; gap: 5px 9px; font-size: clamp(1.25rem, 4cqh, 2rem); }
+.combine-two-game__equation--extended .combine-two-game__input { width: clamp(48px, 10cqw, 76px); }
 .combine-two-game__input { width: clamp(62px, 14cqw, 100px); height: 58px; min-width: 0; border: 3px solid var(--dark-violet); border-radius: 15px; background: white; color: var(--dark-violet); font: inherit; text-align: center; cursor: pointer; }
 .combine-two-game__input--active { background: #f1e7fb; box-shadow: 0 0 0 3px #d4b8ed; }
 .combine-two-game__input--given { border-color: #7890ab; background: #e7eef7; color: #34485e; opacity: 1; cursor: default; }

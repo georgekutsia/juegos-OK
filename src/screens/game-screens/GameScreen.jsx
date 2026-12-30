@@ -7,9 +7,10 @@ import {
   RuntocolorGameComponent, SearchRoomGame, ShadowGamesComponent,
   SizeGameComponent, SlidingPuzzleGameComponent, SoundGameComponent,
   SpecialStoryGameComponent, StoriesBookComponent, StoryGameComponent,
-  CombineTwoGameComponent, SubtractTwoGameComponent, AssignedGameComponent, ChainedTwoGameComponent,
+  CombineTwoGameComponent, SubtractTwoGameComponent, AssignedGameComponent, ChainedTwoGameComponent, FarmAgitatedGameComponent, BalloonCountGameComponent, FootballCountGameComponent, MathMotorcycleGameComponent,
 } from '../../components';
 import { gameRoutes, getMathGamePath, resolveGameRoute } from '../../data/gameRoutes';
+import { mathOperationStepsSearch, normalizeMathOperationSteps } from '../../data/mathExpressionData';
 import storyTree from '../../data/storyTreeData';
 import { Context } from '../../shared/context';
 import Error404 from '../error-screen/Error404';
@@ -32,6 +33,7 @@ const components = {
   interactiveMemory: MemoryGameComponent,
   interactiveSlidingPuzzle: SlidingPuzzleGameComponent,
   interactiveAddSubtract: AddSubtractGameComponent,
+  interactiveCount: AddSubtractGameComponent,
   interactiveMultiplyDivide: MultiplyDivideGameComponent,
   okinaStory: SpecialStoryGameComponent,
   jifiStory: StoryGameComponent,
@@ -40,14 +42,19 @@ const components = {
   subtractTwo: SubtractTwoGameComponent,
   assigned: AssignedGameComponent,
   chainedTwo: ChainedTwoGameComponent,
+  farmAgitated: FarmAgitatedGameComponent,
+  balloonCount: BalloonCountGameComponent,
+  footballCount: FootballCountGameComponent,
+  mathMotorcycle: MathMotorcycleGameComponent,
 };
 
 function GameScreen() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const { t } = useContext(Context);
   const screenRef = useRef(null);
   const route = resolveGameRoute(pathname);
+  const operationSteps = normalizeMathOperationSteps(new URLSearchParams(search).get('pasos'));
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -69,12 +76,14 @@ function GameScreen() {
           </div>
         )}
         <GameComponent
-          key={pathname}
+          key={route.game === 'interactiveAddSubtract' && !route.mode ? pathname : `${pathname}${search}`}
           returnToScreen={returnToScreen}
           initialMode={route.mode}
           initialLevel={route.level}
-          onSelectLevel={(mode, level) => navigate(getMathGamePath(mode, level))}
-          onReturnToMenu={() => navigate(gameRoutes.interactiveAddSubtract.path)}
+          gameGroup={route.game === 'interactiveCount' ? 'count' : 'addSubtract'}
+          initialOperationSteps={operationSteps}
+          onSelectLevel={(mode, level, steps = 1) => navigate(`${getMathGamePath(mode, level)}${mathOperationStepsSearch(steps)}`)}
+          onReturnToMenu={() => navigate(route.game === 'interactiveCount' ? gameRoutes.interactiveCount.path : gameRoutes.interactiveAddSubtract.path)}
           {...(route.game === 'schoolStory' ? { data: storyTree } : {})}
         />
       </GameLoadingGate>

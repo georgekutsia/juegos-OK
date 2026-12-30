@@ -11,6 +11,7 @@
 .chained-game__controls { display: grid; justify-items: center; gap: 5px; min-width: 0; }
 .chained-game__instruction { margin: 0; font-size: .9rem; }
 .chained-game__equation { display: flex; align-items: center; justify-content: center; gap: clamp(5px, 2cqw, 18px); color: var(--dark-violet); font-size: clamp(1.6rem, 5cqh, 2.5rem); font-weight: 800; }
+.chained-game__equation--extended { flex-wrap: wrap; max-width: 100%; gap: 5px 9px; font-size: clamp(1.25rem, 4cqh, 2rem); }
 .chained-game__equation input { width: clamp(66px, 12cqw, 100px); height: 54px; min-width: 0; border: 3px solid var(--dark-violet); border-radius: 14px; background: #f6eafa; color: var(--dark-violet); font: inherit; text-align: center; }
 .chained-game__equation input:focus-visible { outline: 3px solid var(--dark-blue); outline-offset: 3px; }
 .chained-game__equation input[aria-invalid="true"] { border-color: #b83232; background: #ffe3e3; }
