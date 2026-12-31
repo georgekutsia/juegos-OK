@@ -4,3 +4,7 @@
 - Validar las respuestas correctas nada más teclear, sin esperar a Enter. Enter puede comprobar las otras respuestas. Reutilizar el patrón del teclado de `AddSubtractGameComponent.jsx` al crear los siguientes juegos de sumas, restas, multiplicación y división.
 - Mantener las escenas o pistas encima de la operación y sus controles.
 - Cada juego disponible debe tener una URL propia en `src/data/gameRoutes.js`, enlazada desde su catálogo y resuelta en `GameScreen.jsx`. Mantener el acceso directo, la recarga y la navegación Atrás/Adelante; no abrir juegos únicamente mediante estado local del catálogo.
+
+# Relevo
+
+- Al empezar, lee `CLAUDE.md`: contiene el estado y los pasos pendientes del último relevo entre Claude y Codex. Al terminar, actualízalo para el siguiente agente.
