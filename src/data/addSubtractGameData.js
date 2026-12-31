@@ -22,6 +22,7 @@ export const mathGameModes = [
   { id: 'farmAgitated', nameKey: 'farmAgitated', illustration: 'farm' },
   { id: 'balloonCount', nameKey: 'balloonCount', illustration: 'countBalloons' },
   { id: 'footballCount', nameKey: 'footballCount', illustration: 'football' },
+  { id: 'dinoCount', nameKey: 'dinoCount', illustration: 'dinosaurs' },
   { id: 'mathMotorcycle', nameKey: 'mathMotorcycle', illustration: 'motorcycle' },
   { id: 'multiplication', nameKey: 'addSubtractMultiplication', vehicle: 'blueStandard', available: false },
   { id: 'division', nameKey: 'addSubtractDivision', vehicle: 'blueStandard', available: false },
@@ -32,7 +33,7 @@ export const mathGameGroups = {
     titleKey: 'interactiveAddSubtract',
     modes: ['addition', 'subtraction', 'combineTwo', 'subtractTwo', 'assigned', 'chainedTwo', 'mathMotorcycle'],
   },
-  count: { titleKey: 'interactiveCount', modes: ['farmAgitated', 'balloonCount', 'footballCount'] },
+  count: { titleKey: 'interactiveCount', modes: ['farmAgitated', 'balloonCount', 'footballCount', 'dinoCount'] },
   multiplyDivide: { titleKey: 'interactiveMultiplyDivide', modes: ['multiplication', 'division'] },
 };
 

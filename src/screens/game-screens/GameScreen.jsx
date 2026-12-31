@@ -7,7 +7,7 @@ import {
   RuntocolorGameComponent, SearchRoomGame, ShadowGamesComponent,
   SizeGameComponent, SlidingPuzzleGameComponent, SoundGameComponent,
   SpecialStoryGameComponent, StoriesBookComponent, StoryGameComponent,
-  CombineTwoGameComponent, SubtractTwoGameComponent, AssignedGameComponent, ChainedTwoGameComponent, FarmAgitatedGameComponent, BalloonCountGameComponent, FootballCountGameComponent, MathMotorcycleGameComponent,
+  CombineTwoGameComponent, SubtractTwoGameComponent, AssignedGameComponent, ChainedTwoGameComponent, FarmAgitatedGameComponent, BalloonCountGameComponent, FootballCountGameComponent, DinoCountGameComponent, MathMotorcycleGameComponent,
 } from '../../components';
 import { gameRoutes, getMathGamePath, resolveGameRoute } from '../../data/gameRoutes';
 import { mathOperationStepsSearch, normalizeMathOperationSteps } from '../../data/mathExpressionData';
@@ -45,6 +45,7 @@ const components = {
   farmAgitated: FarmAgitatedGameComponent,
   balloonCount: BalloonCountGameComponent,
   footballCount: FootballCountGameComponent,
+  dinoCount: DinoCountGameComponent,
   mathMotorcycle: MathMotorcycleGameComponent,
 };
 

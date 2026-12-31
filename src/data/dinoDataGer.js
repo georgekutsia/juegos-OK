@@ -17,9 +17,10 @@ const laender = {
   US: 'USA', ZW: 'Simbabwe',
 };
 const fortbewegung = {
-  bipedo: 'Lief auf zwei Beinen', quadrupedo: 'Lief auf vier Beinen',
+  bipedo: 'Lief auf zwei Beinen', cuadrupedo: 'Lief auf vier Beinen',
   variable: 'Konnte auf zwei oder vier Beinen laufen', bipedoPlaneador: 'Lief auf zwei Beinen und konnte gleiten oder fliegen',
 };
+const bewegungsarten = { caminar: 'Laufen', nadar: 'Schwimmen', volar: 'Fliegen' };
 const faehigkeiten = {
   tyrannosaurus: 'Seine Kiefer konnten Knochen zerbeißen.',
   triceratops: 'Er schnitt Pflanzen mit dem Schnabel ab und zerkleinerte sie mit den Zähnen.',
@@ -94,6 +95,7 @@ const dinoDataGer = dinoDataBase.map(dino => ({
   periodo: zeitalter[dino.periodo],
   ubicacion: dino.paises.map(pais => laender[pais]).join(', '),
   desplazamiento: dino.desplazamiento ? fortbewegung[dino.desplazamiento] : null,
+  medios: dino.medios.map(medio => bewegungsarten[medio]),
   habilidad: faehigkeiten[dino.id],
   armas: waffen[dino.id] || null,
   imagenReal: `/img/dinosaurs/${dino.id}-real.jpg`,

@@ -1,0 +1,99 @@
+.screens-box.game-screen--playing:has(.dino-count-game) { container: dino-count-viewport / size; }
+.dino-count-game .dino-count-game__panel { grid-template-rows: auto minmax(120px, 1fr) auto; }
+.dino-count-game__scene { overflow: hidden; border-radius: 20px; }
+.dino-count-game__progress { color: var(--dark-violet); font-size: .85rem; font-weight: 700; }
+
+/* Escena: cielo, montañas, árboles al fondo y suelo */
+.dino-count-scene { position: relative; width: 100%; height: 100%; min-height: 120px; overflow: hidden; container-type: size; background: linear-gradient(#8fd3f4 0%, #d9f1fb 52%, #eef6e0 62%); }
+.dino-count-scene__sun { position: absolute; top: 8%; right: 9%; width: clamp(26px, 9cqh, 64px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff6b0 30%, #ffd75e 70%); box-shadow: 0 0 22px 6px rgb(255 221 110 / 55%); }
+.dino-count-scene__mountains { position: absolute; left: 0; right: 0; top: 22%; width: 100%; height: 42%; }
+.dino-count-scene__ground { position: absolute; inset: 60% 0 0; background: linear-gradient(#a9d77a 0%, #86c35f 35%, #6aac4c 100%); }
+.dino-count-scene__ground::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(170deg, transparent 0 26px, rgb(40 110 40 / 12%) 27px 30px, transparent 31px 52px); }
+.dino-count-scene__tree { position: absolute; z-index: 1; bottom: 37%; width: calc(13cqh * var(--tree-size, 1)); height: calc(24cqh * var(--tree-size, 1)); transform: translateX(-50%); opacity: .92; }
+.dino-count-scene__tree svg { display: block; width: 100%; height: 100%; }
+
+/* Dinosaurios */
+.dino-count-scene__dino { position: absolute; display: flex; align-items: flex-end; justify-content: center; height: min(34cqh, 21cqw); transform: translateX(-50%); pointer-events: none; }
+.dino-count-scene__dino img { display: block; width: auto; max-width: none; height: 100%; object-fit: contain; filter: drop-shadow(1px 3px 2px rgb(30 50 20 / 30%)); }
+.dino-count-scene__dino--back { z-index: 2; bottom: 25%; height: min(26cqh, 17cqw); }
+.dino-count-scene__dino--front { z-index: 3; bottom: 4%; }
+.dino-count-scene__dino--long-neck.dino-count-scene__dino--back { height: min(37cqh, 25cqw); }
+.dino-count-scene__dino--long-neck.dino-count-scene__dino--front { height: min(50cqh, 31cqw); }
+.dino-count-scene__image--flipped { transform: scaleX(-1); }
+.dino-count-scene__dino--popping { animation: dino-count-pop var(--dino-duration, 2500ms) ease-out forwards; }
+.dino-count-scene__dino--walking { left: 0; animation: dino-count-walk var(--dino-duration, 2500ms) linear forwards; }
+.dino-count-scene__dino--walking img { animation: dino-count-bob 420ms ease-in-out infinite alternate; }
+.dino-count-scene--preview .dino-count-scene__dino { animation: none; }
+@keyframes dino-count-pop {
+  0% { opacity: 0; transform: translateX(-50%) translateY(18%) scale(.6); }
+  14% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.06); }
+  22%, 82% { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) scale(.85); }
+}
+@keyframes dino-count-walk { from { left: 118%; } to { left: -18%; } }
+@keyframes dino-count-bob { from { transform: translateY(0); } to { transform: translateY(-4%); } }
+.dino-count-scene__dino--walking .dino-count-scene__image--flipped { animation-name: dino-count-bob-flipped; }
+@keyframes dino-count-bob-flipped { from { transform: scaleX(-1) translateY(0); } to { transform: scaleX(-1) translateY(-4%); } }
+
+/* Victoria */
+.dino-count-game__victory { background: linear-gradient(#bfe8fb 0%, #eaf8ff 58%, #a9d77a 59%, #6aac4c 100%); }
+.dino-count-game__victory .math-victory-okina__image { height: 82%; margin-bottom: 3%; }
+
+/* Controles */
+.dino-count-game__setup > p { margin: 0 0 8px; }
+.dino-count-game__setup fieldset { margin: 0; padding: 0; border: 0; }
+.dino-count-game__setup legend { float: none; margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.dino-count-game__setup .math-maximum-selector__options { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.dino-count-game__speed-options button { min-width: 62px; }
+.dino-count-game__setup .addition-setup__start { margin-top: 10px; }
+.dino-count-game__watch { align-self: center; margin: 0; color: var(--dark-violet); font-size: 1.05rem; font-weight: 800; }
+.dino-count-game__controls { display: grid; justify-items: center; gap: 5px; min-width: 0; }
+.dino-count-game__question { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; color: var(--dark-violet); font-size: clamp(.95rem, 3cqh, 1.3rem); font-weight: 800; }
+.dino-count-game__question input { width: 76px; height: 48px; border: 3px solid var(--dark-violet); border-radius: 14px; background: #f6eafa; color: var(--dark-violet); font: inherit; text-align: center; }
+.dino-count-game__question input:focus-visible { outline: 3px solid var(--dark-blue); outline-offset: 3px; }
+.dino-count-game__question input[aria-invalid="true"] { border-color: #b83232; background: #ffe3e3; }
+.dino-count-game__keypad { width: min(100%, 384px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dino-count-game__keypad .addition-number-pad__erase { grid-column: 6; grid-row: 1; }
+.dino-count-game__keypad .addition-number-pad__zero { grid-column: 5; grid-row: 2; }
+.dino-count-game__keypad .addition-number-pad__enter { grid-column: 6; grid-row: 2; }
+.dino-count-game__complete h3 { margin: 0; color: var(--dark-violet); font-size: 1.3rem; }
+.dino-count-game__complete .addition-setup__start { margin-top: 10px; }
+
+/* Tarjeta del catálogo */
+.add-subtract-game__mode .math-dino-count-preview { display: flex; align-items: end; justify-content: center; gap: 2%; overflow: hidden; border-radius: 10px; background: linear-gradient(#a6dfff 62%, #8ecb62 62%); }
+.math-dino-count-preview img { height: 88%; width: auto; max-width: 48%; object-fit: contain; object-position: bottom; }
+.math-dino-count-preview img:last-child { height: 62%; }
+
+@container dino-count-viewport (max-width: 500px) and (min-height: 480px) {
+  .dino-count-game__keypad { width: min(100%, 228px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dino-count-game__keypad .addition-number-pad__erase, .dino-count-game__keypad .addition-number-pad__zero, .dino-count-game__keypad .addition-number-pad__enter { grid-column: auto; grid-row: auto; }
+}
+@container dino-count-viewport (max-width: 500px) and (max-height: 600px) and (min-height: 421px) {
+  .dino-count-game__keypad { width: min(100%, 384px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dino-count-game__keypad .addition-number-pad__erase { grid-column: 6; grid-row: 1; }
+  .dino-count-game__keypad .addition-number-pad__zero { grid-column: 5; grid-row: 2; }
+  .dino-count-game__keypad .addition-number-pad__enter { grid-column: 6; grid-row: 2; }
+}
+@container dino-count-viewport (max-height: 420px) {
+  .dino-count-game { padding: 46px 4px 4px; }
+  .dino-count-game .dino-count-game__panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 8px; padding: 6px; }
+  .dino-count-game .combine-two-game__header { grid-column: 1 / -1; }
+  .dino-count-game .combine-two-game__header h2 { font-size: 1rem; }
+  .dino-count-game__scene { grid-column: 1; grid-row: 2; }
+  .dino-count-game__controls, .dino-count-game__setup, .dino-count-game__complete, .dino-count-game__watch { grid-column: 2; grid-row: 2; align-self: center; }
+  .dino-count-game__panel:has(.dino-count-game__setup) .dino-count-game__scene { display: none; }
+  .dino-count-game__panel:has(.dino-count-game__setup) .dino-count-game__setup { grid-column: 1 / -1; overflow: auto; max-height: 100%; }
+  .dino-count-game__setup > p { margin-bottom: 4px; font-size: .75rem; line-height: 1.1; }
+  .dino-count-game__setup legend { margin-bottom: 3px; font-size: .8rem; }
+  .dino-count-game__setup .addition-setup__start { min-height: 34px; margin-top: 4px; padding: 3px 8px; }
+  .dino-count-game__question { gap: 4px; font-size: .85rem; }
+  .dino-count-game__question input { width: 54px; height: 32px; border-radius: 8px; }
+  .dino-count-game__controls { gap: 2px; }
+  .dino-count-game__keypad { width: min(100%, 300px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dino-count-game__keypad button { min-height: 30px; padding: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dino-count-scene__dino--popping { animation: none; }
+  .dino-count-scene__dino--walking { left: 50%; transform: translateX(-50%); animation: none; }
+  .dino-count-scene__dino--walking img { animation: none; }
+}

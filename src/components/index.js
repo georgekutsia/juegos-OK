@@ -69,4 +69,5 @@ export { default as ChainedTwoGameComponent } from './games/chained-two-game/Cha
 export { default as FarmAgitatedGameComponent } from './games/farm-agitated-game/FarmAgitatedGameComponent';
 export { default as BalloonCountGameComponent } from './games/balloon-count-game/BalloonCountGameComponent';
 export { default as FootballCountGameComponent } from './games/football-count-game/FootballCountGameComponent';
+export { default as DinoCountGameComponent } from './games/dino-count-game/DinoCountGameComponent';
 export { default as MathMotorcycleGameComponent } from './games/math-motorcycle-game/MathMotorcycleGameComponent';

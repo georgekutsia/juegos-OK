@@ -727,7 +727,7 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
       <div className="buttons-position-absolute">
         <ButtonReturnComponent returnToScreen={returnToScreen} />
       </div>
-      <div className={`add-subtract-game__mode-picker${futureGames.length ? ' add-subtract-game__mode-picker--expanded' : ''}${currentGroup.modes.includes('combineTwo') ? ' add-subtract-game__mode-picker--with-combine' : ''}${currentGroup.modes.includes('assigned') ? ' add-subtract-game__mode-picker--with-assigned' : ''}`}>
+      <div className={`add-subtract-game__mode-picker${futureGames.length ? ' add-subtract-game__mode-picker--expanded' : ''}${['addSubtract', 'count'].includes(gameGroup) ? ' add-subtract-game__mode-picker--stacked' : ''}${currentGroup.modes.includes('assigned') ? ' add-subtract-game__mode-picker--with-assigned' : ''}`}>
         <header>
           <h2 id="add-subtract-game-title">{t(currentGroup.titleKey)}</h2>
           <p>{t('addSubtractChooseMode')}</p>
@@ -744,6 +744,7 @@ function AddSubtractGameComponent({ returnToScreen, gameGroup = 'addSubtract', i
                     : illustration === 'farm' ? <span className="math-car math-farm-preview" aria-hidden="true">{farmSpecies.slice(0, 3).map(animal => <img key={animal.id} src={animal.image} alt="" />)}</span>
                     : illustration === 'countBalloons' ? <span className="math-car math-balloon-count-preview" aria-hidden="true"><i /><i /><i /></span>
                     : illustration === 'football' ? <span className="math-car math-football-preview" aria-hidden="true"><img src="/img/games/football-count/okina-football.png" alt="" /><img src="/img/games/football-count/football.png" alt="" /></span>
+                    : illustration === 'dinosaurs' ? <span className="math-car math-dino-count-preview" aria-hidden="true"><img src="/img/games/dino-count/diplodocus.webp" alt="" /><img src="/img/games/dino-count/triceratops.webp" alt="" /></span>
                     : illustration === 'motorcycle' ? <span className="math-car math-motorcycle-preview" aria-hidden="true"><img src="/img/games/math-motorcycle/monkey-motorcycle.png" alt="" /></span>
                   : <MathCar vehicle={vehicle} />}
               {mathGamesWithOperations.includes(id) && <div className="math-operation-steps">

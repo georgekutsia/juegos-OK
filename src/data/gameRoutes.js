@@ -24,6 +24,7 @@ export const gameRoutes = {
   farmAgitated: { path: '/puzzles/contar/granja-agitada', interactive: true, parent: '/puzzles/contar' },
   balloonCount: { path: '/puzzles/contar/cuenta-globos', interactive: true, parent: '/puzzles/contar' },
   footballCount: { path: '/puzzles/contar/cuenta-pelotas', interactive: true, parent: '/puzzles/contar' },
+  dinoCount: { path: '/puzzles/contar/cuenta-dinosaurios', interactive: true, parent: '/puzzles/contar' },
   mathMotorcycle: { path: '/puzzles/sumas-y-restas/moto-matematica', interactive: true, parent: '/puzzles/sumas-y-restas' },
 };
 
@@ -40,7 +41,7 @@ export const mathModeSlugs = { addition: 'sumas', subtraction: 'restas' };
 export const mathLevelSlugs = { easy: 'facil', medium: 'medio', hard: 'dificil' };
 
 export const getMathGamePath = (mode, level) =>
-  ['combineTwo', 'subtractTwo', 'assigned', 'chainedTwo', 'farmAgitated', 'balloonCount', 'footballCount', 'mathMotorcycle'].includes(mode) ? `${gameRoutes[mode].path}/${mathLevelSlugs[level]}`
+  ['combineTwo', 'subtractTwo', 'assigned', 'chainedTwo', 'farmAgitated', 'balloonCount', 'footballCount', 'dinoCount', 'mathMotorcycle'].includes(mode) ? `${gameRoutes[mode].path}/${mathLevelSlugs[level]}`
     : `${gameRoutes.interactiveAddSubtract.path}/${mathModeSlugs[mode]}/${mathLevelSlugs[level]}`;
 
 const mathRoutes = Object.entries(mathModeSlugs).flatMap(([mode, slug]) => [
@@ -53,7 +54,7 @@ const routes = [
   ...storyRoutes,
   ...choiceStoryRoutes,
   ...mathRoutes,
-  ...['combineTwo', 'subtractTwo', 'assigned', 'chainedTwo', 'farmAgitated', 'balloonCount', 'footballCount', 'mathMotorcycle'].flatMap(game => Object.keys(mathLevelSlugs).map(level => ({
+  ...['combineTwo', 'subtractTwo', 'assigned', 'chainedTwo', 'farmAgitated', 'balloonCount', 'footballCount', 'dinoCount', 'mathMotorcycle'].flatMap(game => Object.keys(mathLevelSlugs).map(level => ({
     ...gameRoutes[game], path: getMathGamePath(game, level), game, level,
   }))),
   { ...gameRoutes.assigned, path: '/puzzles/sumas-y-restas/asignado', game: 'assigned' },

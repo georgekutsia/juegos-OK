@@ -16,6 +16,13 @@
   text-align: center;
 }
 
+/* El catálogo de cada categoría se muestra sobre el fondo de la pantalla, sin panel blanco. */
+.add-subtract-game .add-subtract-game__mode-picker {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
 .add-subtract-game h2,
 .add-subtract-game h3 {
   margin: 0;
@@ -611,6 +618,14 @@
   padding: 52px 8px 8px;
 }
 
+/* El título de la categoría queda siempre arriba, tenga pocas o muchas tarjetas. */
+.game-screen .add-subtract-game:has(> .add-subtract-game__mode-picker) { align-items: start; align-content: start; }
+.add-subtract-game .add-subtract-game__mode-picker > header > h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 800; line-height: 1.15; }
+
+@media (max-width: 600px), (orientation: landscape) and (max-height: 600px) {
+  .add-subtract-game .add-subtract-game__mode-picker > header > h2 { font-size: 1.45rem; }
+}
+
 .game-screen .add-subtract-game *,
 .game-screen .add-subtract-game *::before,
 .game-screen .add-subtract-game *::after { box-sizing: border-box; }
@@ -706,34 +721,34 @@
 }
 
 .math-future-short { display: none; }
-.add-subtract-game__mode-picker--with-combine .add-subtract-game__modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.add-subtract-game__mode-picker--with-combine .add-subtract-game__mode { grid-template-columns: minmax(0, 1fr); }
-.add-subtract-game__mode-picker--with-combine .add-subtract-game__mode h3 { text-align: center; }
-.add-subtract-game__mode-picker--with-combine .math-car { justify-self: center; }
-.add-subtract-game__mode-picker--with-combine .add-subtract-game__mode--placeholder { grid-template-columns: 64px minmax(0, 1fr); }
-.add-subtract-game__mode-picker--with-combine .add-subtract-game__levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-.add-subtract-game__mode-picker--with-combine .add-subtract-game__level { min-width: 0; padding: 4px; font-size: 0.85rem; }
-.add-subtract-game__mode-picker--with-combine .add-subtract-game__level:last-child { grid-column: auto; }
+.add-subtract-game__mode-picker--stacked .add-subtract-game__modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.add-subtract-game__mode-picker--stacked .add-subtract-game__mode { grid-template-columns: minmax(0, 1fr); }
+.add-subtract-game__mode-picker--stacked .add-subtract-game__mode h3 { text-align: center; }
+.add-subtract-game__mode-picker--stacked .math-car { justify-self: center; }
+.add-subtract-game__mode-picker--stacked .add-subtract-game__mode--placeholder { grid-template-columns: 64px minmax(0, 1fr); }
+.add-subtract-game__mode-picker--stacked .add-subtract-game__levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.add-subtract-game__mode-picker--stacked .add-subtract-game__level { min-width: 0; padding: 4px; font-size: 0.85rem; }
+.add-subtract-game__mode-picker--stacked .add-subtract-game__level:last-child { grid-column: auto; }
 
 @container addition-game-viewport (min-width: 601px) and (min-height: 421px) {
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__mode--placeholder { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__ball { width: 64px; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__mode--placeholder { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__ball { width: 64px; }
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
-  .add-subtract-game__mode-picker--with-combine { padding: 8px; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__mode:not(.add-subtract-game__mode--placeholder) {
+  .add-subtract-game__mode-picker--stacked { padding: 8px; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__mode:not(.add-subtract-game__mode--placeholder) {
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1fr) 80px;
     padding: 4px 8px;
     gap: 3px 8px;
   }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__mode .math-car { display: block; width: 70px; height: 36px; aspect-ratio: auto; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__level:last-child { grid-column: auto; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__mode--placeholder { padding: 4px; }
-  .add-subtract-game__mode-picker--with-combine .math-future-full { display: none; }
-  .add-subtract-game__mode-picker--with-combine .math-future-short { display: inline; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__mode .math-car { display: block; width: 70px; height: 36px; aspect-ratio: auto; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__level:last-child { grid-column: auto; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__mode--placeholder { padding: 4px; }
+  .add-subtract-game__mode-picker--stacked .math-future-full { display: none; }
+  .add-subtract-game__mode-picker--stacked .math-future-short { display: inline; }
 }
 
 @media (max-width: 600px), (orientation: landscape) and (max-height: 600px) {
@@ -785,12 +800,12 @@
 }
 
 @container addition-game-viewport (max-width: 600px) and (min-height: 421px) and (max-height: 620px) {
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__modes { gap: 4px; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__mode:not(.add-subtract-game__mode--placeholder) { padding: 2px 6px; row-gap: 2px; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__mode .math-car { height: 32px; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__mode--placeholder { grid-template-columns: 28px minmax(0, 1fr); gap: 4px; padding: 2px; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__ball { width: 28px; }
-  .add-subtract-game__mode-picker--with-combine .add-subtract-game__mode--placeholder h3 { font-size: .7rem; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__modes { gap: 4px; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__mode:not(.add-subtract-game__mode--placeholder) { padding: 2px 6px; row-gap: 2px; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__mode .math-car { height: 32px; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__mode--placeholder { grid-template-columns: 28px minmax(0, 1fr); gap: 4px; padding: 2px; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__ball { width: 28px; }
+  .add-subtract-game__mode-picker--stacked .add-subtract-game__mode--placeholder h3 { font-size: .7rem; }
 }
 
 @container addition-game-viewport (max-width: 600px) and (max-height: 600px) {

@@ -20,6 +20,7 @@ const desplazamientos = {
   bipedo: 'Caminaba sobre dos patas', cuadrupedo: 'Caminaba sobre cuatro patas',
   variable: 'Podía desplazarse sobre dos o cuatro patas', bipedoPlaneador: 'Caminaba sobre dos patas y podía planear o volar',
 };
+const medios = { caminar: 'Caminar', nadar: 'Nadar', volar: 'Volar' };
 const habilidades = {
   tyrannosaurus: 'Tenía mandíbulas capaces de triturar huesos.',
   triceratops: 'Cortaba plantas con el pico y las trituraba con sus dientes.',
@@ -94,6 +95,7 @@ const dinoDataEsp = dinoDataBase.map(dino => ({
   periodo: periodos[dino.periodo],
   ubicacion: dino.paises.map(pais => paises[pais]).join(', '),
   desplazamiento: dino.desplazamiento ? desplazamientos[dino.desplazamiento] : null,
+  medios: dino.medios.map(medio => medios[medio]),
   habilidad: habilidades[dino.id],
   armas: armas[dino.id] || null,
   imagenReal: `/img/dinosaurs/${dino.id}-real.jpg`,
